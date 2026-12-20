@@ -54,7 +54,7 @@ body[data-view="preview"] .controls{display:none}
 .hint{font-size:13px;color:var(--muted);line-height:1.7}
 .tplGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .tplBtn{border:2px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px 8px;text-align:right;font-weight:700;font-size:14px;color:var(--ink)}
-.tplBtn .mini{display:block;height:44px;border-radius:6px;position:relative;overflow:hidden;background:#fff;border:1px solid #e2e2e2;margin-bottom:7px}
+.tplBtn .mini{display:block;height:66px;border-radius:6px;position:relative;overflow:hidden;background:#fff;border:1px solid #e2e2e2;margin-bottom:7px}
 .tplBtn .mini i{position:absolute;display:block;background:#cfd8d1;border-radius:2px}
 .tplBtn .tname2{display:block;font-weight:800;font-size:14.5px}
 .tplBtn .tdesc{display:block;font-size:12px;color:var(--muted);font-weight:500;line-height:1.6;margin-top:2px}
@@ -102,6 +102,7 @@ label.fileBtn input{display:none}
 .pageScaler{position:relative;margin:0 auto}
 .a4{background:#fff;width:794px;height:1123px;padding:var(--tpl-pad-y,44px) var(--tpl-pad-x,48px);box-shadow:0 4px 22px rgba(20,40,34,.18);transform-origin:top right;overflow:hidden;color:#111;font-family:"Tajawal","Cairo",sans-serif}
 .a4 .inner{height:100%;display:flex;flex-direction:column}
+.hdr{background:var(--hdr-bg,transparent)}
 .hdr .basmala{text-align:center;font-family:"Amiri",serif;font-size:21px;font-weight:700;margin-bottom:8px}
 .hdrGrid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start}
 .hdrSide{font-size:16.5px;line-height:1.75;font-weight:600}
@@ -112,16 +113,16 @@ label.fileBtn input{display:none}
 .infoRow{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;font-size:16px;font-weight:600;border-bottom:2px solid #333;flex-wrap:wrap}
 .secTitle{margin-top:16px;padding:7px 12px;font-weight:800;border:1.6px solid #333;display:flex;justify-content:space-between;gap:12px;align-items:center;line-height:1.6}
 .secTitle .mark{font-weight:700;white-space:nowrap}
-.mcqBox{border:1.4px solid #444;margin-top:-1.4px;background:#fff}
-.mcqQ{padding:calc(4px + var(--box-pad,3px)) 10px;line-height:1.65;font-weight:600}
+.mcqBox{border:1.4px solid var(--tpl-rule,#444);margin-top:-1.4px;background:var(--q-bg,#fff)}
+.mcqQ{padding:calc(4px + var(--box-pad,3px)) 10px;line-height:1.65;font-weight:600;overflow-wrap:break-word;word-break:break-word;background:var(--q-bg,transparent)}
 .mcqQ .num{font-weight:800}
-.mcqOpts{display:grid;border-top:1.2px solid #666}
-.mcqOpt{padding:calc(3px + var(--box-pad,3px)) 10px;line-height:1.6;border-inline-start:1.2px solid #999;word-break:break-word}
+.mcqOpts{display:grid;border-top:1.2px solid var(--tpl-rule,#666)}
+.mcqOpt{padding:calc(3px + var(--box-pad,3px)) 10px;line-height:1.6;border-inline-start:1.2px solid var(--tpl-rule,#999);word-break:break-word;overflow-wrap:break-word;background:var(--opt-bg,transparent)}
 .mcqOpt:first-child{border-inline-start:none}
 .mcqOpt .ol{font-weight:800}
-.tfRow{display:grid;grid-template-columns:44px 1fr auto;border:1.4px solid #444;margin-top:-1.4px;align-items:stretch;background:#fff}
+.tfRow{display:grid;grid-template-columns:44px 1fr auto;border:1.4px solid var(--tpl-rule,#444);margin-top:-1.4px;align-items:stretch;background:#fff}
 .tfRow .n{display:flex;align-items:center;justify-content:center;font-weight:800;border-inline-end:1.2px solid #999;padding:6px 2px}
-.tfRow .s{padding:calc(4px + var(--box-pad,3px)) 10px;line-height:1.6;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.tfRow .s{padding:calc(4px + var(--box-pad,3px)) 10px;line-height:1.6;display:flex;align-items:center;white-space:normal;overflow-wrap:break-word;word-break:break-word}
 .tfRow .boxCell{display:flex;align-items:center;padding:calc(3px + var(--box-pad,3px)) 12px;border-inline-start:1.2px solid #999}
 .tfBox{border:1.8px solid #222;border-radius:4px;background:#fff}
 .openQ{padding-top:calc(7px + var(--box-pad,3px))}
@@ -148,36 +149,46 @@ label.fileBtn input{display:none}
 .a4[data-tpl=yellow] .hdr{border:2px solid #111;padding:12px 18px 10px}
 .a4[data-tpl=yellow] .hdrRule{display:none}
 .a4[data-tpl=yellow] .infoRow{border-bottom:2px solid #111}
-.a4[data-tpl=yellow] .secTitle{background:#fff9c4!important;border-color:#111!important;color:#111!important}
+.a4[data-tpl=yellow] .secTitle{background:var(--tpl-band,#fff9c4)!important;border-color:var(--tpl-rule,#111)!important;color:var(--sec-text,#111)!important}
+.a4[data-tpl=yellow] .mcqQ{background:var(--q-bg,#fffde7)}
+.a4[data-tpl=yellow] .tfRow .n{background:var(--tpl-band,#fff9c4)}
 .a4[data-tpl=classic] .hdrRule{height:0;border-top:3px double var(--tpl-accent,#166b4d);background:none!important}
 .a4[data-tpl=classic] .infoRow{border-bottom:1.6px solid var(--tpl-accent,#166b4d)}
 .a4[data-tpl=classic] .openQ{border-bottom:1px dotted #c9c9c9;padding-bottom:9px}
+.a4[data-tpl=classic] .mcqBox{border-width:1.8px}
+.a4[data-tpl=classic] .mcqQ .num,.a4[data-tpl=classic] .openQ .num{color:var(--tpl-accent,#166b4d)}
 .a4[data-tpl=simple] .hdrRule{height:1px;background:#bbb!important}
 .a4[data-tpl=simple] .infoRow{border-bottom:1px solid #bbb}
-.a4[data-tpl=simple] .secTitle{background:transparent!important;border:none!important;border-bottom:1.6px solid var(--tpl-accent,#374151)!important;padding-inline:2px}
+.a4[data-tpl=simple] .secTitle{background:transparent!important;border:none!important;border-bottom:1.6px solid var(--tpl-accent,#374151)!important;padding-inline:2px;color:var(--sec-text,#374151)!important}
+.a4[data-tpl=simple] .mcqBox,.a4[data-tpl=simple] .tfRow{border:none;border-bottom:1px solid #ddd}
+.a4[data-tpl=simple] .mcqOpts{border-top:none}
 .a4[data-tpl=frame]{padding:calc(var(--tpl-pad-y,44px) + 12px) calc(var(--tpl-pad-x,48px) + 12px)}
 .a4[data-tpl=frame]::before{content:"";position:absolute;inset:17px;border:2.4px solid var(--tpl-accent,#5b4a2f);pointer-events:none}
 .a4[data-tpl=frame]::after{content:"";position:absolute;inset:23px;border:.9px solid var(--tpl-accent,#5b4a2f);pointer-events:none}
-.a4[data-tpl=frame] .secTitle{background:transparent!important;border:none!important;justify-content:center;gap:22px}
+.a4[data-tpl=frame] .secTitle{background:var(--tpl-band,#f5ead9)!important;border:1.4px solid var(--tpl-accent,#5b4a2f)!important;justify-content:center;gap:22px;color:var(--sec-text,#5b4a2f)!important}
 .a4[data-tpl=frame] .infoRow{border-top:1px solid #bbb;border-bottom:1px solid #bbb}
 .a4[data-tpl=shaded] .hdr{background:var(--tpl-band,#e4eef7);border-radius:12px;padding:14px 12px}
 .a4[data-tpl=shaded] .hdrRule{display:none}
 .a4[data-tpl=shaded] .infoRow{background:#f3f3f3;border-bottom:none;border-radius:9px;padding-inline:14px;margin-top:10px}
-.a4[data-tpl=shaded] .secTitle{background:var(--tpl-accent,#1b4f8a)!important;border-color:var(--tpl-accent,#1b4f8a)!important;color:#fff!important;border-radius:8px}
+.a4[data-tpl=shaded] .secTitle{background:var(--tpl-accent,#1b4f8a)!important;border-color:var(--tpl-accent,#1b4f8a)!important;color:var(--sec-text,#fff)!important;border-radius:8px}
+.a4[data-tpl=shaded] .mcqBox{border-radius:9px;overflow:hidden}
+.a4[data-tpl=shaded] .tfRow{border-radius:9px;overflow:hidden}
 .a4[data-tpl=shaded] .qWrap{background:#f7f7f7;border-radius:9px;padding:4px 12px 10px}
 .a4[data-tpl=ministry] .hdr{background:var(--tpl-accent,#0d5c3f);color:#fff;border-radius:14px;padding:16px 14px 0;border-bottom:5px solid #c9a227}
 .a4[data-tpl=ministry] .hdrRule{display:none}
 .a4[data-tpl=ministry] .hdrLogo{background:#fff;border-radius:50%;padding:6px}
 .a4[data-tpl=ministry] .infoRow{border-bottom:2.4px solid var(--tpl-accent,#0d5c3f)}
-.a4[data-tpl=ministry] .secTitle{background:transparent!important;border:none!important;border-bottom:2.4px solid #c9a227!important;padding-inline:2px}
+.a4[data-tpl=ministry] .secTitle{background:var(--tpl-band,#e3f2ec)!important;border:none!important;border-bottom:2.4px solid #c9a227!important;padding-inline:10px;color:var(--sec-text,#0d5c3f)!important}
+.a4[data-tpl=ministry] .mcqQ .num{color:var(--tpl-accent,#0d5c3f)}
 .a4[data-tpl=navy] .hdr{border-top:6px solid var(--tpl-accent,#1b3a5c);padding-top:12px}
 .a4[data-tpl=navy] .basmala{color:var(--tpl-accent,#1b3a5c)}
 .a4[data-tpl=navy] .infoRow{background:var(--tpl-band,#e6ebf2);border-bottom:none;border-radius:8px;padding-inline:14px;margin-top:10px}
-.a4[data-tpl=navy] .secTitle{background:transparent!important;border:none!important;padding-inline:2px}
+.a4[data-tpl=navy] .secTitle{background:var(--tpl-accent,#1b3a5c)!important;border:none!important;padding-inline:12px;color:var(--sec-text,#fff)!important;border-radius:4px}
+.a4[data-tpl=navy] .mcqBox{border-inline-start:5px solid var(--tpl-accent,#1b3a5c)}
 .a4[data-tpl=boxes] .hdr{border:1.8px solid var(--tpl-accent,#6d2e46);border-radius:14px;padding:14px 12px}
 .a4[data-tpl=boxes] .hdrRule{display:none}
 .a4[data-tpl=boxes] .infoRow{border:1.4px dashed var(--tpl-accent,#6d2e46);border-radius:11px;padding-inline:14px;margin-top:10px}
-.a4[data-tpl=boxes] .secTitle{background:transparent!important;border:none!important;padding-inline:2px}
+.a4[data-tpl=boxes] .secTitle{background:var(--tpl-band,#f3e8ec)!important;border:1.6px solid var(--tpl-accent,#6d2e46)!important;border-radius:12px;padding-inline:12px;color:var(--sec-text,#6d2e46)!important}
 .a4[data-tpl=boxes] .qWrap{border:1.5px solid var(--tpl-accent,#6d2e46);border-radius:13px;padding:6px 14px 12px}
 .a4[data-tpl=boxes] .mcqBox,.a4[data-tpl=boxes] .tfRow{border:none}
 .clFrame{border:2.4px solid var(--cl-accent,#111);height:100%;padding:24px 26px;display:flex;flex-direction:column;color:#111}
@@ -199,11 +210,26 @@ table.cl .b{font-weight:700}
 .clPageNum{text-align:left;font-size:14px;color:#555;margin-top:auto}
 .clTitleRow{font-weight:800;font-size:17.5px;padding:9px 10px!important}
 .clChoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.pageLogo{text-align:center;padding:2px 0 6px}
-.pageLogo img{height:62px;max-width:220px;object-fit:contain}
 .clVision{font-weight:800;color:#6b7280;font-size:21px;letter-spacing:1px;margin-top:2px}
 .clVision b{color:#0e9a8b}
 .measurer{position:absolute;visibility:hidden;top:0;right:-10000px;width:698px;font-family:"Tajawal","Cairo",sans-serif;color:#111}
+.measurer.a4{height:auto!important;padding:0!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
+.tplBtn .selBadge{display:none;margin-top:6px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.tplBtn.on .selBadge{display:inline-block}
+.paletteRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.paletteBtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 9px;font-weight:700;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.paletteBtn .sw{display:inline-flex;gap:3px}
+.paletteBtn .sw i{width:16px;height:16px;border-radius:50%;border:1px solid #ccc;display:block}
+.optPaste{margin-top:9px;border:1.6px dashed var(--brand);border-radius:12px;padding:10px;background:#f2faf6}
+.optPaste label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:#0a5c48}
+.optPaste textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;line-height:1.7;resize:vertical;background:#fff}
+.createBar{margin-top:2px}
+.createBar .btn{width:100%;min-height:60px;font-size:19px;border-radius:16px}
+.createdBar{display:none;background:#e2f3ec;border:1.6px solid var(--brand);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.createdBar.show{display:block}
+.createdBar .ct{font-weight:800;font-size:17px;color:#0a5c48;margin-bottom:4px}
+.createdBar .btnRow{margin-top:10px}
+.createdBar .btn{flex:1;min-height:48px}
 @media(max-width:1099px){.layout{padding:12px}.controls{width:100%;flex:1 1 auto}}
 </style>
 </head>
@@ -229,15 +255,24 @@ table.cl .b{font-weight:700}
 </div>
 <div class="layout" id="mainLayout">
   <div class="controls" id="controlsCol"></div>
-  <div class="previewWrap"><div class="pages" id="pages"></div></div>
+  <div class="previewWrap">
+    <div class="createdBar" id="createdBar">
+      <div class="ct">✓ أُنشئ الاختبار</div>
+      <div class="hint">اختبارك جاهز، ويبقى قابلًا للتعديل: ارجعي وعدّلي أي سؤال أو احذفيه أو اضبطي المقاسات والمسافات، ثم أنشئيه من جديد.</div>
+      <div class="btnRow">
+        <button type="button" class="btn" id="createdEdit">الرجوع والتعديل</button>
+        <button type="button" class="btn primary" id="createdPdf">حفظ PDF</button>
+        <button type="button" class="btn blue" id="createdWord">حفظ وورد</button>
+      </div>
+    </div>
+    <div class="pages" id="pages"></div>
+  </div>
 </div>
 <div class="saveBar" id="saveBar">
   <div class="fname" id="saveName"></div>
   <div class="hint2" id="saveHint"></div>
   <div class="btnRow">
-    <button type="button" class="btn primary" id="saveShare" hidden>حفظ في الملفات</button>
-    <button type="button" class="btn" id="saveOpen">فتح الملف</button>
-    <button type="button" class="btn" id="saveDownload">تنزيل الملف</button>
+    <button type="button" class="btn primary" id="saveShare">تحميل في الملفات</button>
     <button type="button" class="btn" id="saveClose">إغلاق</button>
   </div>
 </div>
@@ -248,14 +283,14 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 var LETTERS=["أ","ب","ج","د"];
 var TEMPLATES=[
- {id:"yellow",name:"الأصفر — مثل ملفك",desc:"إطار أسود وعناوين صفراء",accent:"#111111",band:"#fff9c4",rule:"#111111"},
- {id:"classic",name:"كلاسيكي",desc:"ترويسة رسمية وجداول أسئلة",accent:"#166b4d",band:"#e6f0ea",rule:"#166b4d"},
- {id:"simple",name:"رسمي بسيط",desc:"خطوط نظيفة دون أي زخرفة",accent:"#374151",band:"#eef0ef",rule:"#374151"},
- {id:"frame",name:"إطار رسمي",desc:"إطار رفيع حول الصفحة كلها",accent:"#5b4a2f",band:"#f5ead9",rule:"#5b4a2f"},
- {id:"shaded",name:"جداول مظللة",desc:"عناوين وأسئلة بخلفيات فاتحة",accent:"#1b4f8a",band:"#e4eef7",rule:"#1b4f8a"},
- {id:"ministry",name:"أخضر الوزارة",desc:"ترويسة خضراء بلمسة ذهبية",accent:"#0d5c3f",band:"#e3f2ec",rule:"#0d5c3f"},
- {id:"navy",name:"كحلي رسمي",desc:"عناوين كحلية وخط علوي عريض",accent:"#1b3a5c",band:"#e6ebf2",rule:"#1b3a5c"},
- {id:"boxes",name:"مربعات أسئلة",desc:"كل سؤال داخل مربع مستقل",accent:"#6d2e46",band:"#f3e8ec",rule:"#6d2e46"}
+ {id:"yellow",name:"القالب ١ — الأصفر",desc:"إطار أسود وعناوين صفراء مثل ملفك",accent:"#111111",band:"#fff9c4",rule:"#111111",qBg:"#fffde7",optBg:"#ffffff",hdrBg:"#ffffff",secText:"#111111"},
+ {id:"classic",name:"القالب ٢ — كلاسيكي أخضر",desc:"ترويسة رسمية وجداول أسئلة بإطار واضح",accent:"#166b4d",band:"#e6f0ea",rule:"#166b4d",qBg:"#ffffff",optBg:"#f4f8f5",hdrBg:"#ffffff",secText:"#166b4d"},
+ {id:"simple",name:"القالب ٣ — رسمي بسيط",desc:"خطوط نظيفة خفيفة دون أي زخرفة",accent:"#374151",band:"#eef0ef",rule:"#9aa3ab",qBg:"#ffffff",optBg:"#ffffff",hdrBg:"#ffffff",secText:"#374151"},
+ {id:"frame",name:"القالب ٤ — إطار رسمي",desc:"إطار مزدوج حول الصفحة كلها",accent:"#5b4a2f",band:"#f5ead9",rule:"#5b4a2f",qBg:"#fffdf8",optBg:"#ffffff",hdrBg:"#fffdf8",secText:"#5b4a2f"},
+ {id:"shaded",name:"القالب ٥ — جداول مظللة زرقاء",desc:"عناوين زرقاء وأسئلة بخلفيات فاتحة",accent:"#1b4f8a",band:"#e4eef7",rule:"#1b4f8a",qBg:"#f2f6fb",optBg:"#ffffff",hdrBg:"#e4eef7",secText:"#ffffff"},
+ {id:"ministry",name:"القالب ٦ — أخضر الوزارة",desc:"ترويسة خضراء كاملة بلمسة ذهبية",accent:"#0d5c3f",band:"#e3f2ec",rule:"#0d5c3f",qBg:"#ffffff",optBg:"#f2f8f5",hdrBg:"#0d5c3f",secText:"#0d5c3f"},
+ {id:"navy",name:"القالب ٧ — كحلي رسمي",desc:"عناوين كحلية وخط جانبي عريض",accent:"#1b3a5c",band:"#e6ebf2",rule:"#1b3a5c",qBg:"#ffffff",optBg:"#eef2f7",hdrBg:"#ffffff",secText:"#ffffff"},
+ {id:"boxes",name:"القالب ٨ — مربعات أسئلة",desc:"كل سؤال داخل مربع مستقل ملوّن",accent:"#6d2e46",band:"#f3e8ec",rule:"#6d2e46",qBg:"#fdf7f9",optBg:"#ffffff",hdrBg:"#fdf7f9",secText:"#6d2e46"}
 ];
 /* روابط معلمات سابقة بأسماء النماذج القديمة تفتح على أقرب قالب رسمي */
 var TPL_ALIAS={green:"ministry",blue:"shaded",gray:"simple",brown:"frame",purple:"boxes"};
@@ -274,7 +309,7 @@ var CFG={
   className:"",
   teacher:"",
   template:"yellow",
-  accent:null, band:null,
+  accent:null, band:null, qBg:null, optBg:null, ruleColor:null, hdrBg:null, secText:null,
   cliche:"m1", clicheColor:null, clicheAccent:null,
   exp:null
 };
@@ -558,6 +593,9 @@ function setView(v){
 }
 $("tabControls").addEventListener("click",function(){setView("controls");});
 $("tabPreview").addEventListener("click",function(){setView("preview");});
+$("createdEdit").addEventListener("click",function(){setView("controls");});
+$("createdPdf").addEventListener("click",function(){$("btnPdf").click();});
+$("createdWord").addEventListener("click",function(){$("btnWord").click();});
 window.addEventListener("resize",function(){if(window.fitPages)fitPages();});
 
 /* ---------- لوحة تحكم صاحبة الرابط ---------- */
@@ -581,7 +619,7 @@ function buildOwnerPanel(){
   var c=$("controlsCol");
   var tplBtns=TEMPLATES.map(function(t){
     return '<button type="button" class="tplBtn'+(tplId(CFG.template)===t.id?" on":"")+'" data-tpl="'+t.id+'" aria-pressed="'+(tplId(CFG.template)===t.id)+'">'+
-      tplMini(t)+'<span class="tname2">'+t.name+'</span><span class="tdesc">'+t.desc+'</span></button>';
+      tplMini(t)+'<span class="tname2">'+t.name+'</span><span class="tdesc">'+t.desc+'</span><span class="selBadge">✓ هذا القالب المختار</span></button>';
   }).join("");
   c.innerHTML=
   '<section class="card"><h2>بيانات ثابتة في رابط المعلمة</h2>'+
@@ -594,21 +632,29 @@ function buildOwnerPanel(){
     '<div class="row2">'+fieldHtml("o-title","عنوان الاختبار",CFG.title,"مثال: اختبار الفترة الأولى")+fieldHtml("o-subject","المادة",CFG.subject,"مثال: الفيزياء")+'</div>'+
     '<div class="row2">'+fieldHtml("o-class","الصف",CFG.className,"مثال: الثاني الثانوي")+fieldHtml("o-teacher","اسم المعلمة",CFG.teacher,"اسم المعلمة صاحبة الرابط")+'</div>'+
   '</section>'+
-  '<section class="card"><h2>قالب الاختبار والألوان</h2><p class="hint">اختاري قالبًا رسميًا، ويثبت اختيارك في رابط المعلمة ولا تستطيع تغييره. أولها النموذج الأصفر مثل ملفك.</p>'+
+  '<section class="card"><h2>قوالب الاختبار — اختاري قالبًا</h2><p class="hint">ثمانية قوالب واضحة، اضغطي أي قالب فيتغيّر شكل الاختبار في المعاينة فورًا، ويثبت اختيارك وشكله وألوانه في رابط المعلمة ولا تستطيع تغييره؛ المعلمة تتحكم فقط بحجم القالب وسعة المربعات.</p>'+
     '<div class="tplGrid" id="tplGrid">'+tplBtns+'</div>'+
-    '<div class="row2" style="margin-top:12px">'+
-      '<div class="field"><label>لون العناوين والخطوط</label><div class="colorRow"><input type="color" id="o-accent"><span class="hint">اتركيه كما هو ليتبع النموذج</span></div></div>'+
-      '<div class="field"><label>لون خلفية عنوان القسم</label><div class="colorRow"><input type="color" id="o-band"><span class="hint">اتركيه كما هو ليتبع النموذج</span></div></div>'+
+    '<h2 style="margin-top:18px">التحكم بالألوان</h2>'+
+    '<p class="hint">غيّري أي لون وستراه المعلمة كما حددتِه في رابطها. أو اختاري لوحة ألوان جاهزة بضغطة واحدة:</p>'+
+    '<div class="paletteRow" id="paletteRow"></div>'+
+    '<div class="row2" style="margin-top:6px">'+
+      '<div class="field"><label>لون العناوين الرئيسي</label><div class="colorRow"><input type="color" id="o-accent"><span class="hint">عناوين الأقسام والترويسة</span></div></div>'+
+      '<div class="field"><label>خلفية عنوان القسم</label><div class="colorRow"><input type="color" id="o-band"><span class="hint">شريط «السؤال الأول…»</span></div></div>'+
+      '<div class="field"><label>لون نص عنوان القسم</label><div class="colorRow"><input type="color" id="o-sectext"><span class="hint">الكلام داخل شريط القسم</span></div></div>'+
+      '<div class="field"><label>خلفية الترويسة</label><div class="colorRow"><input type="color" id="o-hdrbg"><span class="hint">أعلى الصفحة الأولى</span></div></div>'+
+      '<div class="field"><label>خلفية مربع السؤال</label><div class="colorRow"><input type="color" id="o-qbg"><span class="hint">خلفية نص السؤال</span></div></div>'+
+      '<div class="field"><label>خلفية خانات الخيارات</label><div class="colorRow"><input type="color" id="o-optbg"><span class="hint">خانات أ ب ج د</span></div></div>'+
+      '<div class="field"><label>لون الإطارات والخطوط</label><div class="colorRow"><input type="color" id="o-rule"><span class="hint">حدود الجداول والمربعات</span></div></div>'+
     '</div>'+
-    '<div class="btnRow"><button type="button" class="btn small" id="o-colors-reset">إرجاع ألوان النموذج</button></div>'+
+    '<div class="btnRow"><button type="button" class="btn small" id="o-colors-reset">إرجاع ألوان القالب الأصلية</button></div>'+
   '</section>'+
-  '<section class="card"><h2>صفحة الكليشة</h2>'+
-    '<p class="hint">اختاري نموذج الكليشة وألوانه، ويثبت اختيارك في رابط المعلمة ولا تستطيع تغيير الشكل أو الألوان. إذا اخترتِ نموذجًا صارت الكليشة الصفحة الأولى عند المعلمة وتعبّي بياناتها الفارغة فقط، وتقدر تفعّلها أو تقفلها؛ وإذا اخترتِ «بدون كليشة» لا تُضاف لرابطها أبدًا.</p>'+
+  '<section class="card"><h2>نماذج الكليشات كلها — تفعيلها للمعلمة أو إلغاؤها</h2>'+
+    '<p class="hint">هذه نماذج الكليشات الثلاثة كلها في لوحتك. فعّلي نموذجًا واحدًا فيصل المعلمة هذا النموذج فقط في رابطها، وتقدر هي تضيف صفحة الكليشة لاختبارها أو تقفلها وتعبّي بياناتها الفارغة فقط، ولا تستطيع تغيير الشكل أو الألوان. وإذا اخترتِ «إلغاء الكليشة» لا تُضاف لرابطها أبدًا ولا يظهر عندها أي نموذج.</p>'+
     '<div class="clChoice" id="clChoice">'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="m1"?" on":"")+'" data-cl="m1"><span class="tname2">النموذج الأول</span><span class="tdesc">جدول درجات وتعليمات الاختبار</span></button>'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="m2"?" on":"")+'" data-cl="m2"><span class="tname2">النموذج الثاني</span><span class="tdesc">جدول درجات ملوّن وسطر عنوان</span></button>'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="m3"?" on":"")+'" data-cl="m3"><span class="tname2">النموذج الثالث</span><span class="tdesc">شعار الوزارة ورؤية 2030 وجدول درجات</span></button>'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="none"?" on":"")+'" data-cl="none"><span class="tname2">بدون كليشة</span><span class="tdesc">لا تُضاف لرابط المعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="m1"?" on":"")+'" data-cl="m1"><span class="tname2">النموذج الأول</span><span class="tdesc">جدول درجات وتعليمات الاختبار — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="m2"?" on":"")+'" data-cl="m2"><span class="tname2">النموذج الثاني</span><span class="tdesc">جدول درجات ملوّن وسطر عنوان — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="m3"?" on":"")+'" data-cl="m3"><span class="tname2">النموذج الثالث</span><span class="tdesc">شعار الوزارة ورؤية 2030 وجدول درجات — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="none"?" on":"")+'" data-cl="none"><span class="tname2">إلغاء الكليشة</span><span class="tdesc">لا تُضاف لرابط المعلمة أبدًا</span><span class="selBadge">✓ الكليشة ملغاة</span></button>'+
     '</div>'+
     '<div class="row2" style="margin-top:12px">'+
       '<div class="field"><label>لون خلفية جداول الكليشة</label><div class="colorRow"><input type="color" id="o-cl-band"><span class="hint">لون عناوين الجداول</span></div></div>'+
@@ -662,15 +708,21 @@ function buildOwnerPanel(){
   }
   $("tplGrid").addEventListener("click",function(e){
     var b=e.target.closest("[data-tpl]"); if(!b)return;
-    CFG.template=b.getAttribute("data-tpl"); CFG.accent=null; CFG.band=null;
+    CFG.template=b.getAttribute("data-tpl"); CFG.accent=null; CFG.band=null; CFG.qBg=null; CFG.optBg=null; CFG.ruleColor=null; CFG.hdrBg=null; CFG.secText=null;
+    setStatus("اختير "+tpl(CFG.template).name+" وسيثبت شكله وألوانه في رابط المعلمة.",true);
     syncColorInputs();
     Array.prototype.forEach.call($("tplGrid").children,function(x){x.classList.toggle("on",x===b);});
     renderPreview();
   });
   syncColorInputs();
-  $("o-accent").addEventListener("input",function(){CFG.accent=this.value;renderPreview();});
-  $("o-band").addEventListener("input",function(){CFG.band=this.value;renderPreview();});
-  $("o-colors-reset").addEventListener("click",function(){CFG.accent=null;CFG.band=null;syncColorInputs();renderPreview();});
+  buildPalettes();
+  [["o-accent","accent"],["o-band","band"],["o-sectext","secText"],["o-hdrbg","hdrBg"],
+   ["o-qbg","qBg"],["o-optbg","optBg"],["o-rule","ruleColor"]].forEach(function(pair){
+    var el=$(pair[0]); if(el)el.addEventListener("input",function(){CFG[pair[1]]=this.value;renderPreview();});
+  });
+  $("o-colors-reset").addEventListener("click",function(){
+    CFG.accent=null;CFG.band=null;CFG.qBg=null;CFG.optBg=null;CFG.ruleColor=null;CFG.hdrBg=null;CFG.secText=null;
+    syncColorInputs();renderPreview();});
   syncClicheColorInputs();
   $("clChoice").addEventListener("click",function(e){
     var b=e.target.closest("[data-cl]"); if(!b)return;
@@ -703,8 +755,36 @@ function buildOwnerPanel(){
 }
 function syncColorInputs(){
   var t=tpl(CFG.template);
-  if($("o-accent"))$("o-accent").value=CFG.accent||t.accent;
-  if($("o-band"))$("o-band").value=CFG.band||t.band;
+  var map={"o-accent":CFG.accent||t.accent,"o-band":CFG.band||t.band,
+    "o-sectext":CFG.secText||t.secText,"o-hdrbg":CFG.hdrBg||t.hdrBg,
+    "o-qbg":CFG.qBg||t.qBg,"o-optbg":CFG.optBg||t.optBg,"o-rule":CFG.ruleColor||t.rule};
+  Object.keys(map).forEach(function(id){if($(id))$(id).value=map[id];});
+}
+var PALETTES=[
+ {name:"أخضر وذهبي",accent:"#0d5c3f",band:"#e3f2ec",secText:"#0d5c3f",hdrBg:"#ffffff",qBg:"#ffffff",optBg:"#f2f8f5",ruleColor:"#0d5c3f"},
+ {name:"أزرق رسمي",accent:"#1b4f8a",band:"#1b4f8a",secText:"#ffffff",hdrBg:"#e4eef7",qBg:"#f2f6fb",optBg:"#ffffff",ruleColor:"#1b4f8a"},
+ {name:"أصفر وأسود",accent:"#111111",band:"#fff9c4",secText:"#111111",hdrBg:"#ffffff",qBg:"#fffde7",optBg:"#ffffff",ruleColor:"#111111"},
+ {name:"وردي هادئ",accent:"#9c3d5e",band:"#f7e3eb",secText:"#9c3d5e",hdrBg:"#fdf3f7",qBg:"#fdf7f9",optBg:"#ffffff",ruleColor:"#9c3d5e"},
+ {name:"بنفسجي",accent:"#5b3a8a",band:"#e9e2f5",secText:"#5b3a8a",hdrBg:"#f5f1fb",qBg:"#faf8fd",optBg:"#ffffff",ruleColor:"#5b3a8a"},
+ {name:"فيروزي",accent:"#0e7a7a",band:"#dff3f2",secText:"#0a5c5c",hdrBg:"#eef9f8",qBg:"#ffffff",optBg:"#f0f9f8",ruleColor:"#0e7a7a"},
+ {name:"برتقالي دافئ",accent:"#b35c12",band:"#fdeeda",secText:"#8a450c",hdrBg:"#fff7ec",qBg:"#fffaf3",optBg:"#ffffff",ruleColor:"#b35c12"},
+ {name:"رمادي أنيق",accent:"#374151",band:"#e8ebee",secText:"#1f2937",hdrBg:"#f4f6f8",qBg:"#ffffff",optBg:"#f7f8f9",ruleColor:"#6b7280"}
+];
+function buildPalettes(){
+  var row=$("paletteRow"); if(!row)return;
+  row.innerHTML=PALETTES.map(function(pl,i){
+    return '<button type="button" class="paletteBtn" data-palette="'+i+'"><span class="sw">'+
+      '<i style="background:'+pl.accent+'"></i><i style="background:'+pl.band+'"></i><i style="background:'+pl.qBg+'"></i></span>'+pl.name+'</button>';
+  }).join("");
+  row.querySelectorAll("[data-palette]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var pl=PALETTES[+b.getAttribute("data-palette")];
+      CFG.accent=pl.accent;CFG.band=pl.band;CFG.secText=pl.secText;CFG.hdrBg=pl.hdrBg;
+      CFG.qBg=pl.qBg;CFG.optBg=pl.optBg;CFG.ruleColor=pl.ruleColor;
+      syncColorInputs();renderPreview();
+      setStatus("طُبّقت لوحة ألوان «"+pl.name+"» وستثبت في رابط المعلمة.",true);
+    });
+  });
 }
 function clicheColors(){
   return {band:CFG.clicheColor||(CFG.cliche==="m2"?"#dbe5f1":CFG.cliche==="m3"?"#e7e7e7":"#ffffff"),
@@ -726,7 +806,7 @@ function renderLogoBox(){
     ?'<span class="hint">الشعار محذوف — لن يظهر في الاختبار ولا في رابط المعلمة.</span>'
     :CFG.logo
       ?'<span class="hint">شعار مرفوع منك، يثبت في رابط المعلمة.</span>'
-      :'<span class="hint">شعار وزارة التعليم موجود تلقائيًا في كل الصفحات (الكليشة وصفحات الأسئلة)، ويثبت اختيارك في رابط المعلمة. يمكنك حذفه أو استبداله برفع بديل أو إعادته.</span>';
+      :'<span class="hint">شعار وزارة التعليم موجود تلقائيًا في أول صفحة بالترويسة وفي صفحة الكليشة فقط، ولا يظهر في بقية الصفحات. ويثبت اختيارك في رابط المعلمة، ويمكنك حذفه أو استبداله برفع بديل أو إعادته.</span>';
   box.innerHTML=(eff?'<img src="'+eff+'" alt="الشعار">':"")+state+
     '<label class="fileBtn">'+((CFG.logo&&!CFG.logoOff)?"تغيير الشعار":"رفع شعار بديل")+
       '<input type="file" id="o-logo" accept="image/*"></label>'+
@@ -953,10 +1033,37 @@ function teacherClicheCard(){
       clicheField("examTitle","عنوان الاختبار","مثال: اختبار الفصل الدراسي الثاني (الدور الأول) لمادة … للعام الدراسي …")+
       '<p class="hint">اليوم والتاريخ في هذا النموذج يأتيان من خانتي «اليوم» و«التاريخ» في بيانات الاختبار أعلاه.</p>';
   }
-  return '<section class="card"><h2>صفحة الكليشة</h2>'+
-    '<label class="switch"><input type="checkbox" id="c-on"'+(T.clicheOn?" checked":"")+'> تفعيل صفحة الكليشة كصفحة أولى</label>'+
-    '<p class="hint">شكل الكليشة وألوانها ثابتة كما حددتها صاحبة الرابط. إذا فعّلتِها صارت الصفحة الأولى كاملة وتعبّين بياناتها الفارغة فقط، وإذا قفلتِها لا تُضاف للاختبار ولا للحفظ.</p>'+
+  var modelName=CFG.cliche==="m1"?"النموذج الأول":CFG.cliche==="m2"?"النموذج الثاني":"النموذج الثالث";
+  return '<section class="card"><h2>صفحة الكليشة — '+modelName+'</h2>'+
+    '<label class="switch"><input type="checkbox" id="c-on"'+(T.clicheOn?" checked":"")+'> إضافة صفحة الكليشة لاختباري كصفحة أولى</label>'+
+    '<p class="hint">هذا هو نموذج الكليشة الذي اختارته لك صاحبة الرابط، وشكله وألوانه ثابتة. فعّلي الخيار فتُضاف الصفحة الأولى كاملة وتعبّين بياناتها الفارغة فقط، أو اقفليه فلا تُضاف لاختبارك ولا للحفظ.</p>'+
     '<div id="c-fields"'+(T.clicheOn?"":" hidden")+'>'+fields+'</div></section>';
+}
+function createExam(){
+  var total=0, emptyQ=0, emptyOpt=0;
+  T.sections.forEach(function(sec){
+    if(!sec.on)return;
+    sec.questions.forEach(function(q){
+      total++;
+      if(!String(q.text||"").trim())emptyQ++;
+      if(sec.type==="mcq"&&q.options)q.options.slice(0,q.optCount).forEach(function(o){
+        if(!String(o.text||"").trim()&&!o.img)emptyOpt++;
+      });
+    });
+  });
+  if(total===0){
+    setStatus("أضيفي سؤالًا واحدًا على الأقل قبل إنشاء الاختبار.",false);
+    return;
+  }
+  renderPreview();
+  var bar=$("createdBar"); if(bar)bar.classList.add("show");
+  setView("preview");
+  if(emptyQ||emptyOpt){
+    setStatus("أُنشئ الاختبار. تنبيه: يوجد "+emptyQ+" سؤال بلا نص و"+emptyOpt+
+      " خانة خيار فارغة — ارجعي بزر «الرجوع والتعديل» وأكمليها إن لم تكن مقصودة، ثم أنشئي الاختبار من جديد.",false);
+  }else{
+    setStatus("أُنشئ الاختبار كاملًا. احفظيه PDF أو وورد، أو ارجعي وعدّلي أي سؤال أو مقاس ثم أنشئيه من جديد.",true);
+  }
 }
 function buildTeacherPanel(){
   var c=$("controlsCol");
@@ -976,7 +1083,10 @@ function buildTeacherPanel(){
   '</section>'+
   teacherClicheCard()+
   '<section class="card"><h2>أقسام الأسئلة</h2><div id="secList"></div></section>'+
-  '<section class="card"><h2>الأحجام والمسافات</h2><p class="hint">شكل القالب وألوانه ثابتة كما حددتها صاحبة الرابط، والمتحرك عندك فقط حجم القالب وسعة المربعات والأحجام والمسافات.</p><div id="sizeList"></div></section>';
+  '<section class="card"><h2>الأحجام والمسافات</h2><p class="hint">شكل القالب وألوانه ثابتة كما حددتها صاحبة الرابط، والمتحرك عندك فقط حجم القالب وسعة المربعات والأحجام والمسافات.</p><div id="sizeList"></div></section>'+
+  '<section class="card createBar"><h2>خلصتِ كتابة الأسئلة؟</h2>'+
+    '<p class="hint">اضغطي الزر فيُنشأ اختبارك ويظهر كاملًا في المعاينة. وبعد الإنشاء يبقى قابلًا للتعديل: تقدرين ترجعين وتعدّلين أي سؤال أو تحذفينه أو تضبطين المقاسات والمسافات ثم تنشئينه من جديد.</p>'+
+    '<button type="button" class="btn primary" id="t-create">أنشئ الاختبار</button></section>';
   $("t-day").addEventListener("input",function(){T.day=this.value;renderPreview();});
   $("t-date").addEventListener("input",function(){T.date=this.value;renderPreview();});
   $("t-total").addEventListener("input",function(){T.totalMark=this.value;renderPreview();});
@@ -994,6 +1104,8 @@ function buildTeacherPanel(){
   });
   var back=$("t-back");
   if(back)back.addEventListener("click",backToOwner);
+  var createBtn=$("t-create");
+  if(createBtn)createBtn.addEventListener("click",createExam);
   renderSections();
   renderSizes();
 }
@@ -1056,6 +1168,12 @@ function renderSections(){
         '</div>'+
         '<textarea rows="2" data-qtext="'+si+":"+qi+'" placeholder="'+(sec.type==="tf"?"اكتبي العبارة":"اكتبي السؤال")+'">'+esc(q.text)+'</textarea>'+
         imgCtlHtml(q.img,q.imgW,"q:"+si+":"+qi)+opts+
+        (sec.type==="mcq"
+          ?'<div class="optPaste"><label>خانة لصق الخيارات (أ ب ج د) معًا — تتوزع تلقائيًا</label>'+
+           '<textarea rows="2" data-optpaste="'+si+":"+qi+'" placeholder="الصقي الخيارات كلها هنا مرة واحدة، مثال: أ) جدة  ب) الرياض  ج) الدمام  د) مكة"></textarea>'+
+           '<div class="btnRow"><button type="button" class="btn small primary" data-optpastebtn="'+si+":"+qi+'">توزيع الخيارات في خاناتها</button></div>'+
+           '<p class="hint">بمجرد اللصق تتوزع الخيارات على خانات أ ب ج د تلقائيًا، وتقدرين تعديل أي خانة بعدها.</p></div>'
+          :"")+
       '</div>';
     }).join("");
     return '<div class="secCard">'+
@@ -1138,6 +1256,24 @@ function wireSectionEvents(box){
       var p=parseIdx(el.getAttribute("data-qtext"));
       T.sections[p[0]].questions[p[1]].text=el.value;renderPreview();
     });
+    el.addEventListener("paste",function(ev){
+      var p=parseIdx(el.getAttribute("data-qtext"));
+      var sec=T.sections[p[0]];
+      if(sec.type!=="mcq")return;
+      var text="";
+      try{text=(ev.clipboardData||window.clipboardData).getData("text");}catch(e){}
+      if(!text)return;
+      var split=splitQuestionOptions(text.replace(/\s*\n\s*/g," "));
+      if(split&&split.options.filter(function(x){return x;}).length>=2){
+        ev.preventDefault();
+        var q=sec.questions[p[1]];
+        if(split.question)q.text=split.question;
+        split.options.forEach(function(t,oi){if(t)q.options[oi].text=t;});
+        q.optCount=split.count;
+        renderSections();renderPreview();
+        setStatus("لُصق السؤال ووُزّعت خياراته تلقائيًا على خانات أ ب ج د.",true);
+      }
+    });
   });
   box.querySelectorAll("[data-opt]").forEach(function(el){
     el.addEventListener("input",function(){
@@ -1150,6 +1286,38 @@ function wireSectionEvents(box){
       var p=parseIdx(el.getAttribute("data-optcount"));
       T.sections[p[0]].questions[p[1]].optCount=parseInt(el.value,10);
       renderSections();renderPreview();
+    });
+  });
+  function distributeOptions(si,qi,text,ta){
+    var q=T.sections[si].questions[qi];
+    var parsed=parseOptionsText(text);
+    var filled=parsed.options.filter(function(x){return x;}).length;
+    if(filled<2){
+      setStatus("لم أجد خيارات واضحة في الملصق. الصقيها مثل: أ) جدة  ب) الرياض  ج) الدمام  د) مكة",false);
+      return false;
+    }
+    parsed.options.forEach(function(t,oi){if(t)q.options[oi].text=t;});
+    q.optCount=parsed.count;
+    if(ta)ta.value="";
+    renderSections();renderPreview();
+    setStatus("وُزّعت الخيارات تلقائيًا على خانات أ ب ج د. راجعيها وعدّلي ما تشائين.",true);
+    return true;
+  }
+  box.querySelectorAll("[data-optpaste]").forEach(function(el){
+    el.addEventListener("paste",function(ev){
+      var text="";
+      try{text=(ev.clipboardData||window.clipboardData).getData("text");}catch(e){}
+      if(!text)return;
+      ev.preventDefault();
+      var p=parseIdx(el.getAttribute("data-optpaste"));
+      distributeOptions(p[0],p[1],text,el);
+    });
+  });
+  box.querySelectorAll("[data-optpastebtn]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var p=parseIdx(el.getAttribute("data-optpastebtn"));
+      var ta=box.querySelector('[data-optpaste="'+p[0]+":"+p[1]+'"]');
+      distributeOptions(p[0],p[1],ta?ta.value:"",ta);
     });
   });
   box.querySelectorAll("[data-pastebtn]").forEach(function(el){
@@ -1191,9 +1359,85 @@ function imgTarget(uid){
   var q=T.sections[+p[1]].questions[+p[2]];
   return p[0]==="o"?q.options[+p[3]]:q;
 }
-/* ---------- توزيع اللصق النصي ---------- */
+/* ---------- توزيع اللصق النصي ----------
+   يحفظ نص السؤال كاملًا: أي سطر لا يُفهم يُلحق بنص السؤال الحالي
+   بدل حذفه، والخيارات تُقرأ بصيغ كثيرة: أ) أو (أ) أو أ- أو أ: أو أ.
+   وبفواصل / أو | أو • أو كل خيار في سطر. */
 function cleanLine(s){
-  return s.replace(/^\s*(?:س\s*)?[0-9٠-٩]+\s*[\/)\].:：-]\s*/,"").trim();
+  return String(s||"")
+    .replace(/^\s*(?:السؤال|سؤال|س)\s*[0-9٠-٩]*\s*[\/)\].:：-]\s*/,"")
+    .replace(/^\s*[0-9٠-٩]+\s*[\/)\].:：-]\s*/,"")
+    .trim();
+}
+var OPT_MARKER_RE=/(?:^|[\s\/|•·\-–—،,;؛*])[\(\[\{]?\s*([أابجدABCDabcd])\s*[\)\]\}.:：\-]\s*/g;
+function markerIndex(ch){
+  if(ch==="ا"||ch==="أ"||ch==="A"||ch==="a")return 0;
+  if(ch==="ب"||ch==="B"||ch==="b")return 1;
+  if(ch==="ج"||ch==="C"||ch==="c")return 2;
+  if(ch==="د"||ch==="D"||ch==="d")return 3;
+  return -1;
+}
+function findOptionMarkers(text,anyStart){
+  var out=[], m;
+  OPT_MARKER_RE.lastIndex=0;
+  while((m=OPT_MARKER_RE.exec(text))!==null){
+    var idx=markerIndex(m[1]);
+    if(idx<0)continue;
+    out.push({idx:idx,start:m.index,end:m.index+m[0].length});
+    if(m[0].length===0)OPT_MARKER_RE.lastIndex++;
+  }
+  /* نقبل فقط تسلسلًا متصاعدًا يبدأ من أ، حتى لا تُقطع كلمات داخل النص */
+  var seq=[], expect=anyStart&&out.length?out[0].idx:0;
+  out.forEach(function(mk){
+    if(mk.idx===expect){seq.push(mk);expect++;}
+  });
+  if(anyStart)return seq.length?seq:[];
+  return seq.length>=2?seq:[];
+}
+function tidyOption(t){
+  return String(t||"").replace(/^[\s\/|•·\-–—،,;؛*]+/,"")
+    .replace(/[\s\/|•·\-–—،,;؛*]+$/,"").trim();
+}
+function optionsFromMarkers(text,markers){
+  var opts=["","","",""];
+  markers.forEach(function(mk,i){
+    var to=(i+1<markers.length)?markers[i+1].start:text.length;
+    opts[mk.idx]=tidyOption(text.slice(mk.end,to));
+  });
+  var highest=0;
+  opts.forEach(function(t,i){if(t)highest=i;});
+  return {options:opts,count:highest>=3?4:3};
+}
+function parseOptionsText(text){
+  var raw=String(text||"").trim();
+  if(!raw)return {options:["","","",""],count:4};
+  var flat=raw.replace(/\s*\n\s*/g," ");
+  var markers=findOptionMarkers(flat,true);
+  if(markers.length&&(markers.length>=2||/^\s*[-•·*]?\s*[\(\[\{]?\s*[أابجدABCDabcd]\s*[\)\]\}.:：-]/.test(flat)))
+    return optionsFromMarkers(flat,markers);
+  /* بلا حروف: أسطر أو فواصل / | • أو شرطة، بالترتيب أ ب ج د */
+  var parts;
+  if(/\n/.test(raw))parts=raw.split(/\n+/);
+  else if(/[\/|•·]/.test(raw))parts=raw.split(/[\/|•·]+/);
+  else if(/\s[-–—]\s/.test(raw))parts=raw.split(/\s[-–—]\s/);
+  else if(/،|,/.test(raw))parts=raw.split(/،|,/);
+  else parts=[raw];
+  parts=parts.map(function(x){
+    return tidyOption(x.replace(/^\s*[\(\[\{]?\s*[أابجد]\s*[\)\]\}.:：-]\s*/,""));
+  }).filter(Boolean);
+  var opts=["","","",""];
+  parts.slice(0,4).forEach(function(t,i){opts[i]=t;});
+  if(parts.length>4)opts[3]=parts.slice(3).join(" ");
+  var highest=0;
+  opts.forEach(function(t,i){if(t)highest=i;});
+  return {options:opts,count:highest>=3?4:3};
+}
+function splitQuestionOptions(line){
+  var markers=findOptionMarkers(line);
+  if(!markers.length)return null;
+  var before=line.slice(0,markers[0].start).trim();
+  var parsed=optionsFromMarkers(line,markers);
+  return {question:cleanLine(before),options:parsed.options,count:parsed.count};
 }
 function pasteIntoSection(si,text){
   var sec=T.sections[si];
@@ -1202,39 +1446,64 @@ function pasteIntoSection(si,text){
   var added=0;
   if(sec.type==="mcq"){
     var cur=null;
-    function flush(){if(cur&&(cur.text||cur.options.some(function(o){return o.text;}))){sec.questions.push(cur);added++;}cur=null;}
+    function hasOpts(q){return q&&q.options.some(function(o){return o.text;});}
+    function flush(){
+      if(cur&&(cur.text||hasOpts(cur))){
+        var highest=0;
+        cur.options.forEach(function(o,i){if(o.text)highest=i;});
+        cur.optCount=highest>=3?4:3;
+        sec.questions.push(cur);added++;
+      }
+      cur=null;
+    }
+    function ensureCur(){if(!cur)cur=newQuestion("mcq");return cur;}
     lines.forEach(function(line){
-      var optParts=line.split(/(?=(?:^|\s)[أابجد]\s*[)\].:：-]\s*)/).filter(function(x){return x.trim();});
-      var isOptLine=/^\s*[أابجد]\s*[)\].:：-]/.test(line);
-      if(isOptLine&&cur){
-        optParts.forEach(function(part){
-          var m=part.trim().match(/^([أابجد])\s*[)\].:：-]\s*(.*)$/);
-          if(m){
-            var idx=LETTERS.indexOf(m[1]==="ا"?"أ":m[1]);
-            if(idx>=0)cur.options[idx].text=m[2].trim();
-          }
-        });
+      var numbered=/^\s*(?:السؤال|سؤال|س)?\s*[0-9٠-٩]+\s*[\/)\].:：-]\s*/.test(line);
+      var startsWithOption=/^\s*[-•·*]?\s*[\(\[\{]?\s*[أابجد]\s*[\)\]\}.:：-]/.test(line);
+      if(startsWithOption&&!numbered){
+        var parsed=parseOptionsText(line);
+        var q0=ensureCur();
+        parsed.options.forEach(function(t,oi){if(t)q0.options[oi].text=t;});
         return;
       }
-      var inline=line.match(/^(.*?)\s+أ\s*[)\].:：-]\s*(.+)$/);
-      flush();
-      cur=newQuestion("mcq");
-      if(inline){
-        cur.text=cleanLine(inline[1]);
-        var rest="أ) "+inline[2];
-        rest.split(/(?=(?:^|\s)[أابجد]\s*[)\].:：-]\s*)/).forEach(function(part){
-          var m=part.trim().match(/^([أابجد])\s*[)\].:：-]\s*(.*)$/);
-          if(m){var idx=LETTERS.indexOf(m[1]==="ا"?"أ":m[1]);if(idx>=0)cur.options[idx].text=m[2].trim();}
-        });
-      }else cur.text=cleanLine(line);
-      if(cur.options[3].text)cur.optCount=4;
-      else if(cur.options[2].text&&!cur.options[3].text)cur.optCount=3;
+      var split=splitQuestionOptions(line);
+      if(split&&(split.question||numbered)){
+        flush();
+        cur=newQuestion("mcq");
+        cur.text=split.question;
+        split.options.forEach(function(t,oi){if(t)cur.options[oi].text=t;});
+        return;
+      }
+      if(split&&!split.question){
+        var q1=ensureCur();
+        split.options.forEach(function(t,oi){if(t)q1.options[oi].text=t;});
+        return;
+      }
+      /* سؤال وخيارات بلا حروف مفصولة بـ / بعد علامة الاستفهام */
+      var qmark=line.indexOf("؟");
+      if(qmark>0&&line.slice(qmark+1).indexOf("/")!==-1){
+        var optParts=line.slice(qmark+1).split("/").map(tidyOption).filter(Boolean);
+        if(optParts.length>=2&&optParts.length<=5){
+          flush();
+          cur=newQuestion("mcq");
+          cur.text=cleanLine(line.slice(0,qmark+1));
+          optParts.slice(0,4).forEach(function(t,oi){cur.options[oi].text=t;});
+          return;
+        }
+      }
+      var clean=cleanLine(line);
+      if(!clean)return;
+      if(numbered||!cur||hasOpts(cur)){
+        /* سؤال جديد مرقّم، أو أول سؤال، أو سطر بعد اكتمال خيارات السابق */
+        flush();
+        cur=newQuestion("mcq");
+        cur.text=clean;
+      }else{
+        /* تكملة نص السؤال في سطر ثانٍ: تُلحق ولا تضيع */
+        cur.text=(cur.text?cur.text+" ":"")+clean;
+      }
     });
     flush();
-    sec.questions.forEach(function(q){
-      if(q.options[3].text)q.optCount=4;
-      else if(q.options[2].text)q.optCount=3;
-    });
     return added;
   }
   lines.forEach(function(line){
@@ -1252,7 +1521,14 @@ function pasteIntoSection(si,text){
 /* ---------- المعاينة A4 والتوزيع على الصفحات ---------- */
 function colors(){
   var t=tpl(CFG.template);
-  return {accent:CFG.accent||t.accent, band:CFG.band||t.band, rule:CFG.accent||t.rule};
+  return {accent:CFG.accent||t.accent, band:CFG.band||t.band,
+    rule:CFG.ruleColor||t.rule, qBg:CFG.qBg||t.qBg, optBg:CFG.optBg||t.optBg,
+    hdrBg:CFG.hdrBg||t.hdrBg, secText:CFG.secText||t.secText};
+}
+function tplVars(){
+  var col=colors();
+  return '--tpl-accent:'+col.accent+';--tpl-band:'+col.band+';--tpl-rule:'+col.rule+
+    ';--q-bg:'+col.qBg+';--opt-bg:'+col.optBg+';--hdr-bg:'+col.hdrBg+';--sec-text:'+col.secText;
 }
 function headerHtml(){
   var col=colors();
@@ -1280,7 +1556,7 @@ function infoHtml(){
 function sectionTitleHtml(sec){
   var col=colors();
   return '<div class="secTitle" style="background:'+col.band+';border-color:'+col.accent+
-    ';color:'+col.accent+';font-size:'+T.sizes.titleFont+'px;margin-top:'+T.sizes.secGap+'px">'+
+    ';color:'+col.secText+';font-size:'+T.sizes.titleFont+'px;margin-top:'+T.sizes.secGap+'px">'+
     '<span>'+esc(sec.title)+'</span>'+
     '<span class="mark">('+esc(sec.mark||"الدرجة: .....")+')</span></div>';
 }
@@ -1413,13 +1689,13 @@ function footerHtml(){
 }
 function buildBlocks(){
   var blocks=[];
-  blocks.push({html:headerHtml(),keepNext:true});
-  blocks.push({html:infoHtml(),keepNext:true});
+  blocks.push({html:headerHtml(),keepNext:true,kind:"hdr"});
+  blocks.push({html:infoHtml(),kind:"info"});
   var totalQ=0;
   T.sections.forEach(function(sec){
-    if(!sec.on)return;
+    if(!sec.on||!sec.questions.length)return;
     totalQ+=sec.questions.length;
-    blocks.push({html:sectionTitleHtml(sec),keepNext:true});
+    blocks.push({html:sectionTitleHtml(sec),keepNext:true,kind:"sec"});
     sec.questions.forEach(function(q,qi){
       blocks.push({html:questionHtml(sec,q,qi)});
     });
@@ -1440,7 +1716,9 @@ function tplPads(){
 function measureBlocks(blocks){
   var m=$("measurer");
   var pads=tplPads();
-  m.style.width=(794-2*pads.x-(tplId(CFG.template)==="frame"?24:0))+"px";
+  m.className="measurer a4";
+  m.setAttribute("data-tpl",tpl(CFG.template).id);
+  m.style.cssText="width:"+(794-2*pads.x-(tplId(CFG.template)==="frame"?24:0))+"px;"+tplVars();
   m.style.setProperty("--box-pad",(T.sizes.boxCap==null?3:T.sizes.boxCap)+"px");
   m.innerHTML=blocks.map(function(b){return '<div class="blk">'+b.html+'</div>';}).join("");
   var heights=[];
@@ -1452,22 +1730,29 @@ function measureBlocks(blocks){
   return {heights:heights,footH:footH};
 }
 function paginate(blocks,heights,footH){
-  var pages=[[]], used=0;
+  var pages=[[]], pageUsed=[0], used=0;
   blocks.forEach(function(b,i){
     var h=heights[i];
     var need=h;
-    if(b.keepNext&&i+1<blocks.length)need+=Math.min(heights[i+1],120);
-    if(used>0&&used+need>PAGE_H){pages.push([]);used=0;}
+    if(b.keepNext&&i+1<blocks.length)
+      need+=b.kind==="sec"?heights[i+1]:Math.min(heights[i+1],160);
+    if(used>0&&used+need>PAGE_H){pages.push([]);pageUsed.push(0);used=0;}
     pages[pages.length-1].push(b.html);
     used+=h;
+    pageUsed[pageUsed.length-1]=used;
   });
-  if(used+footH>PAGE_H&&pages[pages.length-1].length)pages.push([]);
-  return pages;
+  /* التذييل لا يصنع صفحة فارغة: إن لم يتسع في آخر صفحة انتقل معه
+     آخر سؤال إلى الصفحة التالية بدل صفحة فيها الشعار أو التذييل وحده */
+  if(used+footH>PAGE_H&&pages[pages.length-1].length>1){
+    var moved=pages[pages.length-1].pop();
+    pages.push([moved]);
+  }
+  return pages.filter(function(pg){return pg.length;});
 }
 function renderPreview(){
   var wrap=$("pages"); if(!wrap)return;
   var blocks=buildBlocks();
-  PAGE_H=1123-2*tplPads().y-(tplId(CFG.template)==="frame"?24:0)-(effectiveLogo()?70:0);
+  PAGE_H=1123-2*tplPads().y-(tplId(CFG.template)==="frame"?24:0)-6;
   var meas=measureBlocks(blocks);
   var pages=paginate(blocks,meas.heights,meas.footH);
   var clPage=clichePageHtml();
@@ -1478,8 +1763,7 @@ function renderPreview(){
     var isLast=i===pages.length-1;
     var col=colors();
     return '<div class="pageLabel">الصفحة '+(i+1+(clPage?1:0))+' من '+totalPages+' — A4 عمودي</div>'+
-      '<div class="pageScaler"><div class="a4" data-tpl="'+tpl(CFG.template).id+'" style="--tpl-accent:'+col.accent+';--tpl-band:'+col.band+';--tpl-pad-x:'+tplPads().x+'px;--tpl-pad-y:'+tplPads().y+'px;--box-pad:'+(T.sizes.boxCap==null?3:T.sizes.boxCap)+'px"><div class="inner">'+
-      (i>0&&effectiveLogo()?'<div class="pageLogo"><img src="'+esc(effectiveLogo())+'" alt="الشعار"></div>':"")+
+      '<div class="pageScaler"><div class="a4" data-tpl="'+tpl(CFG.template).id+'" style="'+tplVars()+';--tpl-pad-x:'+tplPads().x+'px;--tpl-pad-y:'+tplPads().y+'px;--box-pad:'+(T.sizes.boxCap==null?3:T.sizes.boxCap)+'px"><div class="inner">'+
       pageHtml.join("")+(isLast?footerHtml():"")+
       '</div></div></div>';
   }).join("");
@@ -1527,14 +1811,13 @@ function deliverFile(blob,name,label){
   var canShare=false;
   try{canShare=!!(saveState.file&&navigator.share&&
     (!navigator.canShare||navigator.canShare({files:[saveState.file]})));}catch(e){canShare=false;}
+  saveState.canShare=canShare;
   $("saveName").textContent="ملف "+label+" جاهز ("+name+" — "+Math.max(1,Math.round(blob.size/1024))+" كيلوبايت)";
   $("saveHint").textContent=IS_IOS
-    ?"اضغطي «حفظ في الملفات» ثم اختاري «حفظ في الملفات»، أو افتحي الملف واحفظيه من زر المشاركة في المتصفح."
-    :"إذا لم يبدأ التنزيل تلقائيًا اضغطي «تنزيل الملف».";
-  $("saveShare").hidden=!canShare;
+    ?"اضغطي «تحميل في الملفات» ثم اختاري «حفظ في الملفات»."
+    :"اضغطي «تحميل في الملفات» فينزّل الملف عندك.";
   $("saveBar").classList.add("show");
-  setStatus("جهز ملف "+label+". استخدمي الأزرار أسفل الشاشة لحفظه.",true);
-  if(!IS_IOS)triggerDownload();
+  setStatus("جهز ملف "+label+". اضغطي «تحميل في الملفات» أسفل الشاشة.",true);
 }
 function triggerDownload(){
   if(!saveState.url)return;
@@ -1542,21 +1825,20 @@ function triggerDownload(){
   a.href=saveState.url; a.download=saveState.name;
   document.body.appendChild(a); a.click(); a.remove();
 }
-$("saveDownload").addEventListener("click",function(){
-  if(IS_IOS){
-    window.open(saveState.url,"_blank");
-    setStatus("فُتح الملف. لحفظه اضغطي زر المشاركة في المتصفح ثم «حفظ في الملفات».",true);
-  }else triggerDownload();
-});
-$("saveOpen").addEventListener("click",function(){
-  if(saveState.url)window.open(saveState.url,"_blank");
-});
 $("saveShare").addEventListener("click",function(){
-  if(!saveState.file||!navigator.share)return;
-  navigator.share({files:[saveState.file],title:saveState.name}).catch(function(e){
-    if(e&&e.name!=="AbortError")
-      setStatus("تعذّر فتح قائمة الحفظ: "+(e.message||e)+". جرّبي «فتح الملف» ثم الحفظ من زر المشاركة.",false);
-  });
+  if(saveState.canShare&&saveState.file&&navigator.share){
+    navigator.share({files:[saveState.file],title:saveState.name}).then(function(){
+      $("saveBar").classList.remove("show");
+      setStatus("حُفظ الملف. اختبارك ما زال قابلًا للتعديل متى شئتِ.",true);
+    }).catch(function(e){
+      if(e&&e.name!=="AbortError")
+        setStatus("تعذّر فتح قائمة الحفظ: "+(e.message||e)+". اضغطي «تحميل في الملفات» مرة أخرى.",false);
+    });
+  }else{
+    triggerDownload();
+    $("saveBar").classList.remove("show");
+    setStatus("بدأ تحميل الملف. اختبارك ما زال قابلًا للتعديل متى شئتِ.",true);
+  }
 });
 $("saveClose").addEventListener("click",function(){$("saveBar").classList.remove("show");});
 
@@ -1934,19 +2216,19 @@ function buildDocx(images){
     "    التاريخ: "+(T.date||"...... / ...... / .............."),13,true),
     {after:160,bottomBorder:"single"}));
   T.sections.forEach(function(sec){
-    if(!sec.on)return;
+    if(!sec.on||!sec.questions.length)return;
     var title=sec.title+"  ("+(sec.mark||"الدرجة: .....")+")";
-    body.push(paraXml(runXml(title,T.sizes.titleFont,true,col.accent),{after:120,shd:col.band}));
+    body.push(paraXml(runXml(title,T.sizes.titleFont,true,col.secText),{after:120,shd:col.band}));
     if(sec.type==="mcq"){
       var rows=[];
       sec.questions.forEach(function(q,qi){
         var qContent=paraXml(runXml((qi+1)+" / "+q.text,T.sizes.font,true),{after:40})+
           (q.img?paraXml(imgRun(q.img,q.imgW),{center:true}):"");
-        rows.push('<w:tr>'+cellXml(qContent,W)+'</w:tr>');
+        rows.push('<w:tr>'+cellXml(qContent,W,col.qBg)+'</w:tr>');
         var ow=Math.floor(W/q.optCount);
         var cells=q.options.slice(0,q.optCount).map(function(o,oi){
           return cellXml(paraXml(runXml(LETTERS[oi]+" ) "+o.text,T.sizes.font,false),{after:40})+
-            (o.img?paraXml(imgRun(o.img,o.imgW),{center:true}):""),ow);
+            (o.img?paraXml(imgRun(o.img,o.imgW),{center:true}):""),ow,col.optBg);
         }).join("");
         rows.push('<w:tr>'+cells+'</w:tr>');
       });
@@ -1970,37 +2252,9 @@ function buildDocx(images){
   });
   body.push(paraXml(runXml("انتهت الأسئلة، بالتوفيق والنجاح",14,true),{center:true,after:100}));
   if(CFG.teacher)body.push(paraXml(runXml("المعلمة: "+CFG.teacher,14,true),{}));
-  /* الشعار في ترويسة الوورد يظهر في كل الصفحات بعد الأولى (الأولى فيها شعارها داخل الصفحة) */
+  /* الشعار في الوورد يظهر فقط في أول صفحة بالترويسة وفي صفحة الكليشة،
+     ولا توجد ترويسة متكررة في بقية الصفحات */
   var headerEntries=[], headerRefs="", headerTypes="", headerDocRels="";
-  var logoInfo=logoSrc?imgMap[logoSrc+"|110"]:null;
-  if(logoInfo){
-    var hcx=Math.round(90*9525), hcy=Math.round(90*(logoInfo.ratio||0.75)*9525);
-    var headerXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
-      '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+
-      '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'+
-      '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'+
-      '<wp:extent cx="'+hcx+'" cy="'+hcy+'"/><wp:docPr id="900" name="logo"/>'+
-      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
-      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="900" name="logo"/><pic:cNvPicPr/></pic:nvPicPr>'+
-      '<pic:blipFill><a:blip r:embed="rId1" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'+
-      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+hcx+'" cy="'+hcy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'+
-      '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p></w:hdr>';
-    var firstHeaderXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
-      '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p/></w:hdr>';
-    var headerRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
-      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image'+logoInfo.id+"."+logoInfo.ext+'"/></Relationships>';
-    headerEntries=[
-      {name:"word/header1.xml",data:headerXml},
-      {name:"word/header2.xml",data:firstHeaderXml},
-      {name:"word/_rels/header1.xml.rels",data:headerRels}
-    ];
-    headerRefs='<w:headerReference w:type="default" r:id="rId100"/><w:headerReference w:type="first" r:id="rId101"/><w:titlePg/>';
-    headerTypes='<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>'+
-      '<Override PartName="/word/header2.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>';
-    headerDocRels='<Relationship Id="rId100" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>'+
-      '<Relationship Id="rId101" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header2.xml"/>';
-  }
   var documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
     '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
     '<w:body>'+body.join("")+
@@ -2051,7 +2305,7 @@ function applyTeacherCfg(cfg){
   ["clicheColor","clicheAccent"].forEach(function(k){
     if(!(typeof CFG[k]==="string"&&/^#[0-9a-fA-F]{6}$/.test(CFG[k])))CFG[k]=null;
   });
-  ["accent","band"].forEach(function(k){
+  ["accent","band","qBg","optBg","ruleColor","hdrBg","secText"].forEach(function(k){
     if(!(typeof CFG[k]==="string"&&/^#[0-9a-fA-F]{6}$/.test(CFG[k])))CFG[k]=null;
   });
   CFG.template=tpl(CFG.template).id;
@@ -2060,6 +2314,7 @@ function applyTeacherCfg(cfg){
     .forEach(function(k){CFG[k]=typeof CFG[k]==="string"?CFG[k]:"";});
   if(CFG.exp&&Date.now()>CFG.exp)return "expired";
   TEACHER=true;
+  var cb=$("createdBar"); if(cb)cb.classList.remove("show");
   $("expiredView").hidden=true;
   $("mainLayout").hidden=false;
   document.querySelector(".tabs").hidden=false;
@@ -2126,6 +2381,7 @@ function init(){
 }
 function startOwner(){
   TEACHER=false;
+  var cb=$("createdBar"); if(cb)cb.classList.remove("show");
   $("expiredView").hidden=true;
   $("mainLayout").hidden=false;
   document.querySelector(".tabs").hidden=false;
