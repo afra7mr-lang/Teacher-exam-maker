@@ -210,6 +210,30 @@ table.cl .b{font-weight:700}
 .clPageNum{text-align:left;font-size:14px;color:#555;margin-top:auto}
 .clTitleRow{font-weight:800;font-size:17.5px;padding:9px 10px!important}
 .clChoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.qWrap{width:var(--tbl-w,100%);margin-inline:auto}
+.markBlank{display:inline-block;width:46px;border-bottom:1.6px solid currentColor;height:.95em;vertical-align:baseline}
+.imgCtlTop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.imgSlider{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;margin-top:6px}
+.imgSlider input[type=range]{flex:1;min-width:90px;min-height:36px}
+.imgSlider .px{font-weight:800;min-width:52px;text-align:center;background:#f0f4f2;border-radius:8px;padding:4px 2px}
+.imgAlignRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-weight:700;font-size:13.5px}
+.imgAlignRow button{min-height:38px;padding:6px 14px;border:1.6px solid var(--line);background:#fff;border-radius:10px;font-weight:800;font-size:14px;color:var(--ink)}
+.imgAlignRow button.on{border-color:var(--brand);background:#e2f3ec;color:#0a5c48}
+.linesCtl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-weight:700;font-size:14px}
+.linesCtl .n{min-width:44px;text-align:center;font-weight:800;background:#f0f4f2;border-radius:8px;padding:6px 2px}
+.clMini{display:block;height:200px;border:2px solid #111;background:#fff;margin-bottom:8px;padding:6px;position:relative;overflow:hidden;font-weight:600;color:#111}
+.clMini.double{outline:1.2px solid #111;outline-offset:-5px;padding:10px}
+.clMini table{width:100%;border-collapse:collapse;font-size:7.5px;line-height:1.5;margin-bottom:5px}
+.clMini td{border:1px solid var(--clm-accent,#111);padding:1.5px 3px;text-align:center;vertical-align:middle}
+.clMini td.r{text-align:right}
+.clMini .sh{background:var(--clm-band,#fff);font-weight:800}
+.clMini img{height:25px;max-width:92%;object-fit:contain;display:block;margin:0 auto}
+.clMini .instr{font-size:7.5px;line-height:1.75;margin-top:20px;text-align:right;font-weight:700}
+.clMini .phrase{font-size:8px;text-align:center;margin-top:14px;font-weight:800}
+.clMini .vision{font-size:8.5px;color:#6b7280;font-weight:800;letter-spacing:.5px}
+.clMini .vision b{color:#0e9a8b}
+.clMini .noneBox{height:100%;border:2px dashed #b9c4bf;border-radius:8px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:#8a948f;font-weight:800;font-size:15px}
+@media(max-width:560px){.clChoice{grid-template-columns:1fr}.clMini{height:238px}.clMini table{font-size:8.5px}}
 .clVision{font-weight:800;color:#6b7280;font-size:21px;letter-spacing:1px;margin-top:2px}
 .clVision b{color:#0e9a8b}
 .measurer{position:absolute;visibility:hidden;top:0;right:-10000px;width:698px;font-family:"Tajawal","Cairo",sans-serif;color:#111}
@@ -528,7 +552,7 @@ var T={
   day:"", date:"", totalMark:"",
   clicheOn:true,
   cliche:{school:"",subject:"",className:"",time:"",term:"",round:"",region:"",year:"",examTitle:""},
-  sizes:{font:17, line:1.7, qGap:10, secGap:16, lines:3, box:26, titleFont:17, tplSize:100, boxCap:3},
+  sizes:{font:17, line:1.7, qGap:10, secGap:16, lines:3, box:26, titleFont:17, tplSize:100, boxCap:3, tblW:100},
   sections:[
     {type:"mcq", on:true, title:"السؤال الأول: اختاري الإجابة الصحيحة:", mark:"", questions:[]},
     {type:"tf", on:true, title:"السؤال الثاني: ضعي علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة:", mark:"", questions:[]},
@@ -615,6 +639,55 @@ function tplMini(t){
   else m='<i style="top:6px;right:8px;left:8px;height:15px;background:none;border:1.6px solid '+c+';border-radius:6px"></i><i style="top:26px;right:8px;left:8px;height:15px;background:none;border:1.6px solid '+c+';border-radius:6px"></i>';
   return '<span class="mini">'+m+'</span>';
 }
+function clMiniHtml(model){
+  var band=(CFG.cliche===model&&CFG.clicheColor)?CFG.clicheColor:(model==="m2"?"#dbe5f1":model==="m3"?"#e7e7e7":"#ffffff");
+  var accent=(CFG.cliche===model&&CFG.clicheAccent)?CFG.clicheAccent:"#111111";
+  var logo=effectiveLogo();
+  var logoImg=logo?'<img src="'+esc(logo)+'" alt="">':"";
+  var inner="";
+  if(model==="none"){
+    inner='<span class="noneBox"><span style="font-size:26px">✕</span>بدون صفحة كليشة</span>';
+  }else if(model==="m1"){
+    inner='<table><tr><td>المملكة العربية السعودية</td><td rowspan="3" style="width:38%">'+logoImg+'</td><td class="r">المادة / ............</td></tr>'+
+      '<tr><td>وزارة التعليم</td><td class="r">الصف / ............</td></tr>'+
+      '<tr><td>إدارة التعليم بمنطقة ......</td><td class="r">الزمن / ............</td></tr></table>'+
+      '<table><tr><td class="sh">السؤال</td><td class="sh">الدرجة</td><td class="sh">روجعت وبقيت</td><td class="sh">اسم المصحح</td><td class="sh">توقيعه</td></tr>'+
+      '<tr style="height:15px"><td>الأول</td><td></td><td></td><td></td><td></td></tr>'+
+      '<tr style="height:15px"><td>الثاني</td><td></td><td>روجعت وزيدت</td><td>اسم المراجع</td><td>توقيعه</td></tr>'+
+      '<tr style="height:15px"><td>المجموع الكلي للدرجات</td><td></td><td></td><td></td><td></td></tr>'+
+      '<tr style="height:16px"><td class="sh">اسم الطالب</td><td colspan="2"></td><td class="sh">رقم الجلوس</td><td></td></tr></table>'+
+      '<div class="instr">تعليمات الاختبار:<br>• الكتابة بالقلم الأزرق فقط وعدم استخدام الطامس.<br>• اختيار إجابة واحدة فقط لكل سؤال…</div>';
+  }else if(model==="m2"){
+    inner='<table><tr><td class="sh">المدرسة</td><td>................</td><td rowspan="3" style="width:34%"><b>المملكة العربية السعودية<br>وزارة التعليم</b><br>إدارة التعليم بمنطقة ......</td><td style="width:26%">'+logoImg+'</td></tr>'+
+      '<tr><td class="sh">المادة</td><td>................</td><td class="sh">الزمن</td></tr>'+
+      '<tr><td class="sh">الصف</td><td>................</td><td></td></tr>'+
+      '<tr><td colspan="4"><b>أسئلة الاختبار النهائي لمقرر … لعام … (الدور الأول)</b></td></tr></table>'+
+      '<table><tr style="height:17px"><td class="sh">اسم الطالبة</td><td style="width:34%"></td><td class="sh">الصف</td><td></td><td class="sh">الشعبة</td><td></td></tr></table>'+
+      '<table><tr><td class="sh">السؤال</td><td class="sh">الدرجة رقمًا</td><td class="sh">الدرجة كتابةً</td><td class="sh">المصححة</td><td class="sh">المراجعة</td><td class="sh">المدققة</td></tr>'+
+      '<tr style="height:24px"><td class="sh">السؤال (1)</td><td></td><td></td><td rowspan="3"></td><td rowspan="3"></td><td rowspan="3"></td></tr>'+
+      '<tr style="height:24px"><td class="sh">السؤال (2)</td><td></td><td></td></tr>'+
+      '<tr style="height:24px"><td class="sh">المجموع</td><td></td><td></td></tr></table>'+
+      '<div class="phrase">استعيني بالمولى وتوكلي عليه ثم أجيبي عن الأسئلة التالية</div>';
+  }else{
+    inner='<table><tr><td style="width:33%"><b>المملكة العربية السعودية</b><br>وزارة التعليم<br>إدارة التعليم بمنطقة ......<br>........................</td>'+
+      '<td>'+logoImg+'<div class="vision">رؤية <b>VISION</b> 2030</div></td>'+
+      '<td class="r" style="width:33%">اليوم: ................<br>التاريخ: ................<br>المادة: ................<br>الصف: ................<br>الزمن: ................</td></tr></table>'+
+      '<table><tr><td class="sh" style="width:86%"><b>اختبار الفصل الدراسي … لمادة … للعام الدراسي …</b></td><td></td></tr></table>'+
+      '<table><tr style="height:15px"><td class="sh" style="width:20%">اسم الطالبة</td><td></td></tr>'+
+      '<tr style="height:15px"><td class="sh">رقم الجلوس</td><td>( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )</td></tr></table>'+
+      '<table><tr><td class="sh">رقم السؤال</td><td class="sh">الدرجة</td><td class="sh">الدرجة المستحقة</td><td class="sh">الدرجة كتابة</td><td class="sh">اسم المصححة</td><td class="sh">اسم المراجعة</td><td class="sh">اسم المدققة</td></tr>'+
+      '<tr style="height:26px"><td class="sh">السؤال الأول</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'+
+      '<tr style="height:26px"><td class="sh">السؤال الثاني</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>'+
+      '<tr style="height:18px"><td class="sh">المجموع الكلي</td><td></td><td colspan="5"></td></tr></table>';
+  }
+  return '<span class="clMini'+(model==="m2"||model==="m3"?" double":"")+'" data-clmini="'+model+
+    '" style="--clm-band:'+band+';--clm-accent:'+accent+';border-color:'+accent+'">'+inner+'</span>';
+}
+function refreshClMinis(){
+  document.querySelectorAll("[data-clmini]").forEach(function(el){
+    el.outerHTML=clMiniHtml(el.getAttribute("data-clmini"));
+  });
+}
 function buildOwnerPanel(){
   var c=$("controlsCol");
   var tplBtns=TEMPLATES.map(function(t){
@@ -649,12 +722,12 @@ function buildOwnerPanel(){
     '<div class="btnRow"><button type="button" class="btn small" id="o-colors-reset">إرجاع ألوان القالب الأصلية</button></div>'+
   '</section>'+
   '<section class="card"><h2>نماذج الكليشات كلها — تفعيلها للمعلمة أو إلغاؤها</h2>'+
-    '<p class="hint">هذه نماذج الكليشات الثلاثة كلها في لوحتك. فعّلي نموذجًا واحدًا فيصل المعلمة هذا النموذج فقط في رابطها، وتقدر هي تضيف صفحة الكليشة لاختبارها أو تقفلها وتعبّي بياناتها الفارغة فقط، ولا تستطيع تغيير الشكل أو الألوان. وإذا اخترتِ «إلغاء الكليشة» لا تُضاف لرابطها أبدًا ولا يظهر عندها أي نموذج.</p>'+
+    '<p class="hint">هذه نماذج الكليشات الثلاثة كلها في لوحتك بشكلها الواضح كما ستظهر صفحة كاملة، فاختاري بعد رؤية شكل كل نموذج. فعّلي نموذجًا واحدًا فيصل المعلمة هذا النموذج فقط في رابطها، وتقدر هي تضيف صفحة الكليشة لاختبارها أو تقفلها وتعبّي بياناتها الفارغة فقط، ولا تستطيع تغيير الشكل أو الألوان. وإذا اخترتِ «إلغاء الكليشة» لا تُضاف لرابطها أبدًا ولا يظهر عندها أي نموذج.</p>'+
     '<div class="clChoice" id="clChoice">'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="m1"?" on":"")+'" data-cl="m1"><span class="tname2">النموذج الأول</span><span class="tdesc">جدول درجات وتعليمات الاختبار — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="m2"?" on":"")+'" data-cl="m2"><span class="tname2">النموذج الثاني</span><span class="tdesc">جدول درجات ملوّن وسطر عنوان — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="m3"?" on":"")+'" data-cl="m3"><span class="tname2">النموذج الثالث</span><span class="tdesc">شعار الوزارة ورؤية 2030 وجدول درجات — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
-      '<button type="button" class="tplBtn'+(CFG.cliche==="none"?" on":"")+'" data-cl="none"><span class="tname2">إلغاء الكليشة</span><span class="tdesc">لا تُضاف لرابط المعلمة أبدًا</span><span class="selBadge">✓ الكليشة ملغاة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="m1"?" on":"")+'" data-cl="m1">'+clMiniHtml("m1")+'<span class="tname2">النموذج الأول</span><span class="tdesc">جدول درجات وتعليمات الاختبار — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="m2"?" on":"")+'" data-cl="m2">'+clMiniHtml("m2")+'<span class="tname2">النموذج الثاني</span><span class="tdesc">جدول درجات ملوّن وسطر عنوان — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="m3"?" on":"")+'" data-cl="m3">'+clMiniHtml("m3")+'<span class="tname2">النموذج الثالث</span><span class="tdesc">شعار الوزارة ورؤية 2030 وجدول درجات — تفعيله للمعلمة</span><span class="selBadge">✓ مفعّل للمعلمة</span></button>'+
+      '<button type="button" class="tplBtn'+(CFG.cliche==="none"?" on":"")+'" data-cl="none">'+clMiniHtml("none")+'<span class="tname2">إلغاء الكليشة</span><span class="tdesc">لا تُضاف لرابط المعلمة أبدًا</span><span class="selBadge">✓ الكليشة ملغاة</span></button>'+
     '</div>'+
     '<div class="row2" style="margin-top:12px">'+
       '<div class="field"><label>لون خلفية جداول الكليشة</label><div class="colorRow"><input type="color" id="o-cl-band"><span class="hint">لون عناوين الجداول</span></div></div>'+
@@ -727,14 +800,14 @@ function buildOwnerPanel(){
   $("clChoice").addEventListener("click",function(e){
     var b=e.target.closest("[data-cl]"); if(!b)return;
     CFG.cliche=b.getAttribute("data-cl"); CFG.clicheColor=null; CFG.clicheAccent=null;
-    syncClicheColorInputs();
+    syncClicheColorInputs(); refreshClMinis();
     Array.prototype.forEach.call($("clChoice").children,function(x){x.classList.toggle("on",x===b);});
     renderPreview();
     setStatus(CFG.cliche==="none"?"أُلغيت الكليشة: لن تُضاف لرابط المعلمة.":"اختير نموذج الكليشة وسيثبت في رابط المعلمة، والمعلمة تعبّي بياناته الفارغة فقط.",true);
   });
-  $("o-cl-band").addEventListener("input",function(){CFG.clicheColor=this.value;renderPreview();});
-  $("o-cl-accent").addEventListener("input",function(){CFG.clicheAccent=this.value;renderPreview();});
-  $("o-cl-reset").addEventListener("click",function(){CFG.clicheColor=null;CFG.clicheAccent=null;syncClicheColorInputs();renderPreview();});
+  $("o-cl-band").addEventListener("input",function(){CFG.clicheColor=this.value;refreshClMinis();renderPreview();});
+  $("o-cl-accent").addEventListener("input",function(){CFG.clicheAccent=this.value;refreshClMinis();renderPreview();});
+  $("o-cl-reset").addEventListener("click",function(){CFG.clicheColor=null;CFG.clicheAccent=null;syncClicheColorInputs();refreshClMinis();renderPreview();});
   $("o-validity").addEventListener("change",function(){$("o-date-wrap").hidden=this.value!=="date";});
   $("o-generate").addEventListener("click",generateLink);
   $("o-copy").addEventListener("click",copyLink);
@@ -1005,9 +1078,9 @@ function copyTextValue(text,ta){
 "use strict";
 /* ---------- لوحة المعلمة ---------- */
 function newQuestion(type){
-  if(type==="mcq")return {text:"",optCount:4,img:null,imgW:320,
-    options:[{text:"",img:null,imgW:140},{text:"",img:null,imgW:140},{text:"",img:null,imgW:140},{text:"",img:null,imgW:140}]};
-  return {text:"",img:null,imgW:320};
+  if(type==="mcq")return {text:"",optCount:4,img:null,imgW:320,imgAlign:"center",imgX:0,
+    options:[{text:"",img:null,imgW:140,imgAlign:"center",imgX:0},{text:"",img:null,imgW:140,imgAlign:"center",imgX:0},{text:"",img:null,imgW:140,imgAlign:"center",imgX:0},{text:"",img:null,imgW:140,imgAlign:"center",imgX:0}]};
+  return {text:"",img:null,imgW:320,imgAlign:"center",imgX:0,lines:null};
 }
 function clicheField(key,label,ph){
   return '<div class="field"><label for="c-'+key+'">'+label+'</label>'+
@@ -1083,7 +1156,7 @@ function buildTeacherPanel(){
   '</section>'+
   teacherClicheCard()+
   '<section class="card"><h2>أقسام الأسئلة</h2><div id="secList"></div></section>'+
-  '<section class="card"><h2>الأحجام والمسافات</h2><p class="hint">شكل القالب وألوانه ثابتة كما حددتها صاحبة الرابط، والمتحرك عندك فقط حجم القالب وسعة المربعات والأحجام والمسافات.</p><div id="sizeList"></div></section>'+
+  '<section class="card"><h2>الأحجام والمسافات</h2><p class="hint">شكل القالب وألوانه ثابتة كما حددتها صاحبة الرابط، والمتحرك عندك فقط حجم القالب وسعة المربعات والأحجام والمسافات. «عرض جداول الأسئلة» يضيّق الجداول أكثر كلما قلّت النسبة فيترك مساحة أكبر في الصفحة، و«عدد أسطر الإجابة» يضبط أسطر عرّفي وأجيبي.</p><div id="sizeList"></div></section>'+
   '<section class="card createBar"><h2>خلصتِ كتابة الأسئلة؟</h2>'+
     '<p class="hint">اضغطي الزر فيُنشأ اختبارك ويظهر كاملًا في المعاينة. وبعد الإنشاء يبقى قابلًا للتعديل: تقدرين ترجعين وتعدّلين أي سؤال أو تحذفينه أو تضبطين المقاسات والمسافات ثم تنشئينه من جديد.</p>'+
     '<button type="button" class="btn primary" id="t-create">أنشئ الاختبار</button></section>';
@@ -1115,10 +1188,11 @@ var SIZE_DEFS=[
  ["line","تباعد الأسطر",1.3,2.3,0.05,""],
  ["qGap","المسافة بين الأسئلة",0,34,1,""],
  ["secGap","المسافة قبل كل قسم",4,40,1,""],
- ["lines","أسطر الإجابة (عرّفي/أجيبي)",0,8,1,""],
+ ["lines","عدد أسطر الإجابة (عرّفي/أجيبي)",0,12,1,""],
  ["box","حجم مربع صح وخطأ",18,40,1,""],
  ["tplSize","حجم القالب",80,120,1,"٪"],
- ["boxCap","سعة المربعات",0,16,1,""]
+ ["boxCap","سعة المربعات",0,16,1,""],
+ ["tblW","عرض جداول الأسئلة",45,100,1,"٪"]
 ];
 function renderSizes(){
   var box=$("sizeList"); if(!box)return;
@@ -1126,24 +1200,40 @@ function renderSizes(){
     var k=d[0];
     return '<div class="sliderRow"><label for="sz-'+k+'">'+d[1]+'</label>'+
       '<input type="range" id="sz-'+k+'" min="'+d[2]+'" max="'+d[3]+'" step="'+d[4]+'" value="'+T.sizes[k]+'">'+
-      '<span class="val" id="szv-'+k+'">'+T.sizes[k]+'</span></div>';
+      '<span class="val" id="szv-'+k+'">'+T.sizes[k]+(d[5]||"")+'</span></div>';
   }).join("");
   SIZE_DEFS.forEach(function(d){
     var k=d[0];
     $("sz-"+k).addEventListener("input",function(){
       T.sizes[k]=parseFloat(this.value);
-      $("szv-"+k).textContent=this.value;
+      $("szv-"+k).textContent=this.value+(d[5]||"");
       renderPreview();
     });
   });
 }
-function imgCtlHtml(img,imgW,uid){
+function imgCtlHtml(img,imgW,uid,imgAlign,imgX){
+  var al=imgAlign||"center";
+  function abtn(v,label){
+    return '<button type="button" class="'+(al===v?"on":"")+'" data-imgalign="'+uid+":"+v+'" aria-pressed="'+(al===v)+'">'+label+'</button>';
+  }
   return '<div class="imgCtl">'+
-    '<label class="fileBtn">'+(img?"تغيير الصورة":"إضافة صورة")+'<input type="file" accept="image/*" data-imgfile="'+uid+'"></label>'+
-    (img?'<img src="'+img+'" alt=""><input type="range" min="60" max="640" step="10" value="'+imgW+'" data-imgsize="'+uid+'" aria-label="حجم الصورة">'+
-         '<button type="button" class="iconBtn del" data-imgdel="'+uid+'">حذف الصورة</button>':"")+
+    '<div class="imgCtlTop"><label class="fileBtn">'+(img?"تغيير الصورة":"إضافة صورة")+'<input type="file" accept="image/*" data-imgfile="'+uid+'"></label>'+
+    (img?'<img src="'+img+'" alt="">'+
+         '<button type="button" class="iconBtn del" data-imgdel="'+uid+'">حذف الصورة</button>':"")+'</div>'+
+    (img?
+      '<label class="imgSlider">حجم الصورة<input type="range" min="20" max="640" step="5" value="'+imgW+'" data-imgsize="'+uid+'" aria-label="حجم الصورة"><span class="px">'+imgW+'</span></label>'+
+      '<div class="imgAlignRow"><span>مكان الصورة:</span>'+abtn("right","يمين")+abtn("center","وسط")+abtn("left","يسار")+'</div>'+
+      '<label class="imgSlider">تحريكها يمينًا ويسارًا<input type="range" min="-260" max="260" step="5" value="'+(imgX||0)+'" data-imgx="'+uid+'" aria-label="تحريك الصورة يمينًا ويسارًا"></label>'
+    :"")+
   '</div>';
 }
+function imgStyle(o){
+  var al=o.imgAlign||"center";
+  var ml=al==="left"?"0":"auto", mr=al==="right"?"0":"auto";
+  return 'width:'+o.imgW+'px;margin-left:'+ml+';margin-right:'+mr+
+    ((o.imgX)?';transform:translateX('+o.imgX+'px)':"");
+}
+function qLines(q){return q.lines==null?T.sizes.lines:q.lines;}
 function renderSections(){
   var box=$("secList"); if(!box)return;
   box.innerHTML=T.sections.map(function(sec,si){
@@ -1153,7 +1243,7 @@ function renderSections(){
         opts=q.options.slice(0,q.optCount).map(function(o,oi){
           return '<div class="optRow"><span class="ol">'+LETTERS[oi]+'</span>'+
             '<input type="text" data-opt="'+si+":"+qi+":"+oi+'" value="'+esc(o.text)+'" placeholder="الخيار '+LETTERS[oi]+'"></div>'+
-            imgCtlHtml(o.img,o.imgW,"o:"+si+":"+qi+":"+oi);
+            imgCtlHtml(o.img,o.imgW,"o:"+si+":"+qi+":"+oi,o.imgAlign,o.imgX);
         }).join("");
       }
       return '<div class="qCard">'+
@@ -1167,7 +1257,13 @@ function renderSections(){
           '<button type="button" class="iconBtn del" data-qdel="'+si+":"+qi+'">حذف</button>'+
         '</div>'+
         '<textarea rows="2" data-qtext="'+si+":"+qi+'" placeholder="'+(sec.type==="tf"?"اكتبي العبارة":"اكتبي السؤال")+'">'+esc(q.text)+'</textarea>'+
-        imgCtlHtml(q.img,q.imgW,"q:"+si+":"+qi)+opts+
+        ((sec.type==="define"||sec.type==="answer")
+          ?'<div class="linesCtl"><span>عدد أسطر الإجابة لهذا السؤال:</span>'+
+           '<button type="button" class="iconBtn" data-qlines="'+si+":"+qi+':-1" aria-label="تقليل أسطر الإجابة">−</button>'+
+           '<span class="n">'+qLines(q)+'</span>'+
+           '<button type="button" class="iconBtn" data-qlines="'+si+":"+qi+':1" aria-label="زيادة أسطر الإجابة">+</button></div>'
+          :"")+
+        imgCtlHtml(q.img,q.imgW,"q:"+si+":"+qi,q.imgAlign,q.imgX)+opts+
         (sec.type==="mcq"
           ?'<div class="optPaste"><label>خانة لصق الخيارات (أ ب ج د) معًا — تتوزع تلقائيًا</label>'+
            '<textarea rows="2" data-optpaste="'+si+":"+qi+'" placeholder="الصقي الخيارات كلها هنا مرة واحدة، مثال: أ) جدة  ب) الرياض  ج) الدمام  د) مكة"></textarea>'+
@@ -1186,8 +1282,8 @@ function renderSections(){
       (sec.on?
         '<div class="field" style="margin-top:8px"><label>عنوان القسم (صياغتك)</label>'+
           '<input type="text" data-sectitle="'+si+'" value="'+esc(sec.title)+'"></div>'+
-        '<div class="field"><label>درجة القسم</label>'+
-          '<input type="text" data-secmark="'+si+'" value="'+esc(sec.mark)+'" placeholder="مثال: ٥ درجات"></div>'+
+        '<div class="field"><label>درجة القسم — تظهر مثل: ٣\ وفراغ لكتابة النتيجة وقت التصحيح</label>'+
+          '<input type="text" data-secmark="'+si+'" value="'+esc(sec.mark)+'" placeholder="مثال: ٣"></div>'+
         qs+
         '<div class="btnRow"><button type="button" class="btn small primary" data-qadd="'+si+'">+ إضافة سؤال</button></div>'+
         '<div class="pasteBox"><div class="field"><label>لصق أسئلة جاهزة — تتوزع تلقائيًا في هذا القسم</label>'+
@@ -1344,7 +1440,29 @@ function wireSectionEvents(box){
   box.querySelectorAll("[data-imgsize]").forEach(function(el){
     el.addEventListener("input",function(){
       imgTarget(el.getAttribute("data-imgsize")).imgW=parseInt(el.value,10);
+      var px=el.parentNode.querySelector(".px"); if(px)px.textContent=el.value;
       renderPreview();
+    });
+  });
+  box.querySelectorAll("[data-imgalign]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var v=el.getAttribute("data-imgalign"), cut=v.lastIndexOf(":");
+      imgTarget(v.slice(0,cut)).imgAlign=v.slice(cut+1);
+      renderSections();renderPreview();
+    });
+  });
+  box.querySelectorAll("[data-imgx]").forEach(function(el){
+    el.addEventListener("input",function(){
+      imgTarget(el.getAttribute("data-imgx")).imgX=parseInt(el.value,10);
+      renderPreview();
+    });
+  });
+  box.querySelectorAll("[data-qlines]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var p=parseIdx(el.getAttribute("data-qlines"));
+      var q=T.sections[p[0]].questions[p[1]];
+      q.lines=Math.max(0,Math.min(15,qLines(q)+p[2]));
+      renderSections();renderPreview();
     });
   });
   box.querySelectorAll("[data-imgdel]").forEach(function(el){
@@ -1553,20 +1671,32 @@ function infoHtml(){
   return '<div class="infoRow"><span>اسم الطالبة: ................................</span>'+
     '<span>اليوم: '+esc(day)+'</span><span>التاريخ: '+esc(date)+'</span></div>';
 }
+function markNumber(mark){
+  var m=String(mark||"").match(/[0-9\u0660-\u0669]+(?:[.,\u066B][0-9\u0660-\u0669]+)?/);
+  if(m)return m[0];
+  var t=String(mark||"").trim();
+  return t||".....";
+}
+/* الدرجة تُكتب مثل: 3\ ثم فراغ لكتابة النتيجة وقت التصحيح */
+function markHtml(sec){
+  return '<span class="mark" dir="ltr">('+esc(markNumber(sec.mark))+'\\<span class="markBlank"></span>)</span>';
+}
+function markText(sec){
+  return "("+markNumber(sec.mark)+"\\            )";
+}
 function sectionTitleHtml(sec){
   var col=colors();
   return '<div class="secTitle" style="background:'+col.band+';border-color:'+col.accent+
     ';color:'+col.secText+';font-size:'+T.sizes.titleFont+'px;margin-top:'+T.sizes.secGap+'px">'+
-    '<span>'+esc(sec.title)+'</span>'+
-    '<span class="mark">('+esc(sec.mark||"الدرجة: .....")+')</span></div>';
+    '<span>'+esc(sec.title)+'</span>'+markHtml(sec)+'</div>';
 }
 function questionHtml(sec,q,qi){
   var fs=T.sizes.font, lh=T.sizes.line, gap=T.sizes.qGap;
-  var img=q.img?'<img class="qImg" src="'+q.img+'" alt="" style="width:'+q.imgW+'px">':"";
+  var img=q.img?'<img class="qImg" src="'+q.img+'" alt="" style="'+imgStyle(q)+'">':"";
   if(sec.type==="mcq"){
     var opts=q.options.slice(0,q.optCount).map(function(o,oi){
       return '<div class="mcqOpt"><span class="ol">'+LETTERS[oi]+' )</span> '+esc(o.text)+
-        (o.img?'<img class="optImg" src="'+o.img+'" alt="" style="width:'+o.imgW+'px">':"")+'</div>';
+        (o.img?'<img class="optImg" src="'+o.img+'" alt="" style="'+imgStyle(o)+'">':"")+'</div>';
     }).join("");
     return '<div class="qWrap" style="margin-top:'+gap+'px"><div class="mcqBox" style="font-size:'+fs+'px;line-height:'+lh+'">'+
       '<div class="mcqQ"><span class="num">'+(qi+1)+' /</span> '+esc(q.text)+img+'</div>'+
@@ -1575,12 +1705,12 @@ function questionHtml(sec,q,qi){
   if(sec.type==="tf"){
     return '<div class="qWrap" style="margin-top:'+gap+'px"><div class="tfRow" style="font-size:'+fs+'px;line-height:'+lh+'">'+
       '<div class="n">'+(qi+1)+'</div>'+
-      '<div class="s"><span class="tfText">'+esc(q.text)+'</span>'+(q.img?'<img class="qImg" src="'+q.img+'" alt="" style="width:'+q.imgW+'px;margin:0 8px">':"")+'</div>'+
+      '<div class="s"><span class="tfText">'+esc(q.text)+'</span>'+(q.img?'<img class="qImg" src="'+q.img+'" alt="" style="'+imgStyle(q)+'">':"")+'</div>'+
       '<div class="boxCell"><div class="tfBox" style="width:'+T.sizes.box+'px;height:'+T.sizes.box+'px"></div></div>'+
       '</div></div>';
   }
   var lines="";
-  for(var i=0;i<T.sizes.lines;i++)lines+='<div class="dotLine"></div>';
+  for(var i=0;i<qLines(q);i++)lines+='<div class="dotLine"></div>';
   return '<div class="qWrap openQ" style="margin-top:'+gap+'px;font-size:'+fs+'px;line-height:'+lh+'">'+
     '<div class="qt"><span class="num">'+(qi+1)+' /</span> '+esc(q.text)+'</div>'+img+lines+'</div>';
 }
@@ -1720,6 +1850,7 @@ function measureBlocks(blocks){
   m.setAttribute("data-tpl",tpl(CFG.template).id);
   m.style.cssText="width:"+(794-2*pads.x-(tplId(CFG.template)==="frame"?24:0))+"px;"+tplVars();
   m.style.setProperty("--box-pad",(T.sizes.boxCap==null?3:T.sizes.boxCap)+"px");
+  m.style.setProperty("--tbl-w",(T.sizes.tblW||100)+"%");
   m.innerHTML=blocks.map(function(b){return '<div class="blk">'+b.html+'</div>';}).join("");
   var heights=[];
   Array.prototype.forEach.call(m.children,function(el){heights.push(el.offsetHeight);});
@@ -1763,7 +1894,7 @@ function renderPreview(){
     var isLast=i===pages.length-1;
     var col=colors();
     return '<div class="pageLabel">الصفحة '+(i+1+(clPage?1:0))+' من '+totalPages+' — A4 عمودي</div>'+
-      '<div class="pageScaler"><div class="a4" data-tpl="'+tpl(CFG.template).id+'" style="'+tplVars()+';--tpl-pad-x:'+tplPads().x+'px;--tpl-pad-y:'+tplPads().y+'px;--box-pad:'+(T.sizes.boxCap==null?3:T.sizes.boxCap)+'px"><div class="inner">'+
+      '<div class="pageScaler"><div class="a4" data-tpl="'+tpl(CFG.template).id+'" style="'+tplVars()+';--tpl-pad-x:'+tplPads().x+'px;--tpl-pad-y:'+tplPads().y+'px;--box-pad:'+(T.sizes.boxCap==null?3:T.sizes.boxCap)+'px;--tbl-w:'+(T.sizes.tblW||100)+'%"><div class="inner">'+
       pageHtml.join("")+(isLast?footerHtml():"")+
       '</div></div></div>';
   }).join("");
@@ -2019,7 +2150,7 @@ function runXml(text,size,bold,color){
 }
 function paraXml(runs,opts){
   opts=opts||{};
-  var jc=opts.center?'<w:jc w:val="center"/>':'<w:jc w:val="right"/>';
+  var jc='<w:jc w:val="'+(opts.align||(opts.center?"center":"right"))+'"/>';
   var spacing='<w:spacing w:after="'+(opts.after||60)+'" w:line="'+Math.round(T.sizes.line*240)+'" w:lineRule="auto"/>';
   var borders=opts.bottomBorder?'<w:pBdr><w:bottom w:val="'+opts.bottomBorder+'" w:sz="8" w:space="4" w:color="888888"/></w:pBdr>':"";
   var shd=opts.shd?'<w:shd w:val="clear" w:fill="'+opts.shd.replace("#","")+'"/>':"";
@@ -2036,7 +2167,7 @@ function tableXml(rows,colWidths){
   var borders=["top","left","bottom","right","insideH","insideV"].map(function(b){
     return '<w:'+b+' w:val="single" w:sz="6" w:space="0" w:color="555555"/>';
   }).join("");
-  return '<w:tbl><w:tblPr><w:tblW w:w="'+total+'" w:type="dxa"/><w:bidiVisual/>'+
+  return '<w:tbl><w:tblPr><w:tblW w:w="'+total+'" w:type="dxa"/><w:jc w:val="center"/><w:bidiVisual/>'+
     '<w:tblBorders>'+borders+'</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>'+
     '<w:tblGrid>'+grid+'</w:tblGrid>'+rows.join("")+'</w:tbl>'+
     paraXml("",{after:40});
@@ -2217,35 +2348,37 @@ function buildDocx(images){
     {after:160,bottomBorder:"single"}));
   T.sections.forEach(function(sec){
     if(!sec.on||!sec.questions.length)return;
-    var title=sec.title+"  ("+(sec.mark||"الدرجة: .....")+")";
+    var title=sec.title+"  "+markText(sec);
     body.push(paraXml(runXml(title,T.sizes.titleFont,true,col.secText),{after:120,shd:col.band}));
     if(sec.type==="mcq"){
-      var rows=[];
+      var rows=[], TW=Math.round(W*(T.sizes.tblW||100)/100);
       sec.questions.forEach(function(q,qi){
         var qContent=paraXml(runXml((qi+1)+" / "+q.text,T.sizes.font,true),{after:40})+
-          (q.img?paraXml(imgRun(q.img,q.imgW),{center:true}):"");
-        rows.push('<w:tr>'+cellXml(qContent,W,col.qBg)+'</w:tr>');
-        var ow=Math.floor(W/q.optCount);
+          (q.img?paraXml(imgRun(q.img,q.imgW),{align:q.imgAlign||"center"}):"");
+        rows.push('<w:tr>'+cellXml(qContent,TW,col.qBg)+'</w:tr>');
+        var ow=Math.floor(TW/q.optCount);
         var cells=q.options.slice(0,q.optCount).map(function(o,oi){
           return cellXml(paraXml(runXml(LETTERS[oi]+" ) "+o.text,T.sizes.font,false),{after:40})+
-            (o.img?paraXml(imgRun(o.img,o.imgW),{center:true}):""),ow,col.optBg);
+            (o.img?paraXml(imgRun(o.img,o.imgW),{align:o.imgAlign||"center"}):""),ow,col.optBg);
         }).join("");
         rows.push('<w:tr>'+cells+'</w:tr>');
       });
-      if(rows.length)body.push(tableXml(rows,[W]));
+      if(rows.length)body.push(tableXml(rows,[TW]));
     }else if(sec.type==="tf"){
+      var TW2=Math.round(W*(T.sizes.tblW||100)/100), sc2=TW2/W;
+      var nw=Math.round(700*sc2), bw=Math.round(900*sc2);
       var rows2=sec.questions.map(function(q,qi){
-        return '<w:tr>'+cellXml(paraXml(runXml(String(qi+1),T.sizes.font,true),{center:true}),700)+
+        return '<w:tr>'+cellXml(paraXml(runXml(String(qi+1),T.sizes.font,true),{center:true}),nw)+
           cellXml(paraXml(runXml(q.text,T.sizes.font,false),{after:40})+
-            (q.img?paraXml(imgRun(q.img,q.imgW),{center:true}):""),W-700-900)+
-          cellXml(paraXml(runXml("☐",Math.round(T.sizes.box*0.9),false),{center:true}),900)+'</w:tr>';
+            (q.img?paraXml(imgRun(q.img,q.imgW),{align:q.imgAlign||"center"}):""),TW2-nw-bw)+
+          cellXml(paraXml(runXml("☐",Math.round(T.sizes.box*0.9),false),{center:true}),bw)+'</w:tr>';
       });
-      if(rows2.length)body.push(tableXml(rows2,[700,W-1600,900]));
+      if(rows2.length)body.push(tableXml(rows2,[nw,TW2-nw-bw,bw]));
     }else{
       sec.questions.forEach(function(q,qi){
         body.push(paraXml(runXml((qi+1)+" / "+q.text,T.sizes.font,true),{after:60}));
-        if(q.img)body.push(paraXml(imgRun(q.img,q.imgW),{center:true}));
-        for(var i=0;i<T.sizes.lines;i++)
+        if(q.img)body.push(paraXml(imgRun(q.img,q.imgW),{align:q.imgAlign||"center"}));
+        for(var i=0;i<qLines(q);i++)
           body.push(paraXml(runXml(" ",T.sizes.font,false),{after:160,bottomBorder:"dotted"}));
       });
     }
